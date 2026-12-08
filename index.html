@@ -3,608 +3,3556 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b18">
 <title>Math Expeditions</title>
+
 <style>
-:root{--bg:#080b18;--panel:#11172a;--text:#f5f7ff;--muted:#9ba8c5;--purple:#9272ff;--blue:#4d9cff;--green:#55d6a2;--red:#ff7185}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 10% 0%,#674bdc30,transparent 38%),radial-gradient(ellipse at 100% 20%,#2482d221,transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}
-.app{max-width:1150px;margin:auto;padding:20px}
-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0 25px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#9774ff,#398efb);box-shadow:0 8px 28px #7054dd55}
-.brand h1{font-size:19px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.header-tag{color:#c6baff;background:#9272ff20;border:1px solid #9272ff45;border-radius:30px;padding:8px 13px;font-size:12px}
-.page{display:none;animation:appear .25s ease}.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.hero{padding:42px 34px;border:1px solid #ffffff17;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(120deg,#24204b,#152b50 70%,#12243a);margin-bottom:25px}
-.hero:after{content:"∑";position:absolute;right:35px;top:-30px;font-size:230px;color:#ffffff0b;font-weight:800}
-.hero h2{font-size:clamp(30px,5vw,49px);line-height:1.1;margin:0 0 13px;max-width:650px}
-.hero p{color:#c2cbe0;max-width:580px;line-height:1.65}
-.eyebrow{font-size:11px;letter-spacing:2px;color:#b9a8ff;font-weight:800}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
-.btn{border:0;border-radius:13px;padding:12px 17px;color:white;background:linear-gradient(120deg,#9272ff,#4d8dfb);font-weight:700;box-shadow:0 7px 20px #5f54d533}
-.btn.secondary{background:#ffffff12;border:1px solid #ffffff20;box-shadow:none}
-.btn.small{padding:9px 12px;font-size:13px}.btn:active{transform:scale(.98)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 14px}
-.section-head h3{margin:0;font-size:19px}.section-head span{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.feature{background:linear-gradient(145deg,#171e35,#101628);border:1px solid #ffffff17;border-radius:20px;padding:20px;min-height:150px;transition:.2s}
-.feature:hover{transform:translateY(-3px);border-color:#9272ff70}
-.feature .emoji{font-size:27px}.feature h3{margin:12px 0 6px;font-size:17px}
-.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.feature button{margin-top:15px}
-.panel{background:linear-gradient(145deg,#151d33,#101628);border:1px solid #ffffff17;border-radius:20px;padding:20px}
-.back{margin-bottom:18px}.muted{color:var(--muted)}
-.class-grid,.chapter-grid,.paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.select-card{padding:17px;border:1px solid #ffffff17;border-radius:16px;background:#ffffff08;text-align:left;color:var(--text)}
-.select-card:hover{border-color:#9272ff}
-.select-card strong{display:block;font-size:17px;margin-bottom:6px}.select-card small{color:var(--muted)}
-.chapter-card,.paper-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.level{font-size:10px;border-radius:20px;padding:5px 8px;background:#9272ff25;color:#c9baff}
-.progress-track{height:7px;border-radius:20px;background:#ffffff15;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,#9272ff,#4d9cff);width:0%}
-.question-number{font-size:12px;color:#b7a8ff;font-weight:700}
-.question-text{font-size:21px;line-height:1.5;margin:15px 0 22px}
-.answers{display:grid;gap:10px}
-.answer{padding:14px 15px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff08;color:var(--text);text-align:left}
-.answer:hover{border-color:#9272ff}.answer.selected{border-color:#9272ff;background:#9272ff25}
-.result-score{font-size:48px;font-weight:800;margin:8px 0}
-.review-item{padding:13px 0;border-bottom:1px solid #ffffff17;line-height:1.55}
-input{width:100%;padding:13px;border-radius:12px;background:#0b1121;border:1px solid #ffffff20;color:white;outline:none}
-input:focus{border-color:var(--purple)}
-.calc-display{font-size:30px;text-align:right;padding:20px;background:#080d1c;border:1px solid #ffffff17;border-radius:15px;margin-bottom:12px;min-height:75px;overflow-wrap:anywhere}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.calc-grid button{padding:17px 5px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff0c;color:white;font-size:18px}
-.calc-grid button.operator{background:#9272ff28;color:#d3c8ff}
-.chat-window{min-height:300px;max-height:440px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin:15px 0}
-.bubble{max-width:92%;padding:13px 15px;border-radius:16px;line-height:1.6;font-size:14px;white-space:pre-wrap}
-.bubble.bot{background:#ffffff10;border:1px solid #ffffff17;align-self:flex-start}
-.bubble.user{background:#7057d8;align-self:flex-end}
-.chat-input{display:flex;gap:8px}.chat-input input{flex:1;min-width:0}
-.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.suggestions button{border:1px solid #ffffff17;background:#ffffff09;color:#cfc5ff;border-radius:20px;padding:8px 11px;font-size:12px}
-.voice-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-#voiceStatus{font-size:12px;color:var(--muted)}
-.thinking{display:inline-flex;align-items:center;gap:7px;color:#c9baff;font-size:12px}
-.thinking:before{content:"";width:7px;height:7px;border-radius:50%;background:#a68bff;box-shadow:0 0 12px #a68bff;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
-.arcade-question{font-size:30px;font-weight:800;text-align:center;margin:25px 0}
-.hidden{display:none!important}
-footer{text-align:center;color:#71809e;font-size:12px;padding:35px 0 15px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.class-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chapter-grid,.paper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.app{padding:14px}.hero{padding:30px 22px}.hero:after{right:-10px;font-size:150px}.grid{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:15px}.class-grid,.chapter-grid,.paper-grid{grid-template-columns:1fr}.question-text{font-size:19px}}
+:root {
+  --bg: #080b18;
+  --surface: rgba(255,255,255,.065);
+  --border: rgba(255,255,255,.12);
+  --text: #f7f8ff;
+  --muted: #a2abc2;
+  --purple: #9565ff;
+  --blue: #478dff;
+  --cyan: #42d9f5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #080b18;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #171331 0%, transparent 55%),
+    linear-gradient(145deg, #080b18, #0b1025 55%, #080b18);
+}
+
+.glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .23;
+  animation: drift 17s ease-in-out infinite alternate;
+}
+
+.glow.purple {
+  background: #7444ff;
+  left: -180px;
+  top: 10%;
+}
+
+.glow.blue {
+  background: #176bff;
+  right: -190px;
+  top: 35%;
+  animation-delay: -5s;
+}
+
+.glow.cyan {
+  background: #00c9df;
+  left: 35%;
+  bottom: -280px;
+  animation-delay: -9s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0,0) scale(.9);
+    opacity: .13;
+  }
+  50% {
+    transform: translate(100px,-70px) scale(1.25);
+    opacity: .28;
+  }
+  100% {
+    transform: translate(-50px,80px) scale(1);
+    opacity: .17;
+  }
+}
+
+/* Floating background particles */
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #bca8ff;
+  box-shadow: 0 0 14px #9d7cff;
+  opacity: .5;
+  animation: particleFloat 12s linear infinite;
+}
+
+.particle:nth-child(4) {
+  left: 15%;
+  top: 80%;
+}
+
+.particle:nth-child(5) {
+  left: 35%;
+  top: 65%;
+  animation-delay: -3s;
+}
+
+.particle:nth-child(6) {
+  left: 75%;
+  top: 90%;
+  animation-delay: -6s;
+}
+
+.particle:nth-child(7) {
+  left: 90%;
+  top: 35%;
+  animation-delay: -8s;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: .6; }
+  80% { opacity: .4; }
+  100% { transform: translateY(-400px); opacity: 0; }
+}
+
+/* ================= HEADER ================= */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px clamp(15px, 5vw, 65px);
+  background: rgba(8,11,24,.78);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  width: 41px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#a477ff,#477fff);
+  box-shadow: 0 0 28px rgba(133,99,255,.4);
+  font-size: 24px;
+}
+
+.brand span {
+  color: #bda8ff;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a4aec8;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.nav button:hover {
+  color: white;
+  background: rgba(255,255,255,.08);
+  transform: translateY(-2px);
+}
+
+.nav button.active {
+  color: white;
+  background: rgba(143,102,255,.17);
+  border-color: rgba(143,102,255,.2);
+}
+
+/* ================= MAIN ================= */
+
+main {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+.page {
+  display: none;
+  min-height: 75vh;
+  padding: 35px 0 65px;
+  animation: pageEnter .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 100px;
+  color: #c7b4ff;
+  background: rgba(147,101,255,.12);
+  border: 1px solid rgba(147,101,255,.25);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg,#c6a8ff,#67caff,#67f0e5);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 455px;
+  display: flex;
+  align-items: center;
+  padding: clamp(25px,6vw,70px);
+  margin-top: 22px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(125,83,255,.30),transparent 38%),
+    radial-gradient(circle at 70% 100%,rgba(27,154,255,.16),transparent 40%),
+    linear-gradient(125deg,#17152f,#101b36 65%,#102b43);
+  box-shadow: 0 25px 100px rgba(0,0,0,.3);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: 7%;
+  top: 10%;
+  border-radius: 50%;
+  border: 1px solid rgba(184,155,255,.18);
+  box-shadow:
+    0 0 50px rgba(139,105,255,.17),
+    inset 0 0 55px rgba(80,155,255,.12);
+  animation: orbit 7s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  0%,100% { transform: scale(.9) rotate(0); opacity: .5; }
+  50% { transform: scale(1.12) rotate(25deg); opacity: 1; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 690px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,76px);
+  line-height: 1.02;
+  letter-spacing: -3px;
+  font-weight: 950;
+  margin: 22px 0;
+}
+
+.hero p {
+  max-width: 540px;
+  color: #c0c9df;
+  font-size: clamp(14px,2vw,17px);
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 29px;
+}
+
+.hero-art {
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 250px;
+  height: 250px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(155,115,255,.25),transparent 70%);
+  font-size: 135px;
+  filter: drop-shadow(0 0 35px rgba(142,102,255,.5));
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 14px)); }
+}
+
+/* ================= BUTTONS ================= */
+
+.primary-button,
+.secondary-button {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 21px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.primary-button {
+  background: linear-gradient(110deg,#9565ff,#477fff);
+  box-shadow: 0 8px 30px rgba(110,91,255,.3);
+  color: white;
+}
+
+.secondary-button {
+  color: white;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+.primary-button:hover {
+  transform: translateY(-4px) scale(1.025);
+  box-shadow: 0 12px 38px rgba(125,95,255,.48);
+}
+
+.secondary-button:hover {
+  transform: translateY(-4px);
+  border-color: #a78aff;
+  box-shadow: 0 10px 28px rgba(110,100,255,.2);
+}
+
+.primary-button::before,
+.secondary-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -130%;
+  width: 60%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+.primary-button:hover::before,
+.secondary-button:hover::before {
+  left: 160%;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+/* ================= STATS ================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  margin: 24px 0 55px;
+}
+
+.stat-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: rgba(255,255,255,.055);
+  backdrop-filter: blur(12px);
+  transition: .25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,.09);
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ================= FEATURES ================= */
+
+.features-section {
+  margin-top: 52px;
+}
+
+.features-heading {
+  margin-bottom: 22px;
+}
+
+.features-heading h2 {
+  font-size: clamp(25px,4vw,36px);
+  letter-spacing: -1px;
+  margin-top: 12px;
+}
+
+.features-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 17px;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  padding: 25px;
+  min-height: 190px;
+  border-radius: 23px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+  color: white;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -80%;
+  background: radial-gradient(circle,rgba(151,112,255,.25),transparent 55%);
+  opacity: 0;
+  transition: .4s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+  transform: translate(15%,15%);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(165,133,255,.55);
+  box-shadow: 0 18px 45px rgba(0,0,0,.24);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  font-size: 24px;
+  background: linear-gradient(135deg,rgba(149,101,255,.3),rgba(66,158,255,.2));
+  transition: .3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: translateY(-4px) rotate(-5deg);
+  box-shadow: 0 0 28px rgba(148,104,255,.4);
+}
+
+.feature-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.feature-card .arrow {
+  position: absolute;
+  right: 23px;
+  top: 23px;
+  color: #c6b4ff;
+  font-size: 22px;
+}
+
+/* ================= BANNER ================= */
+
+.highlight-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 27px;
+  padding: 27px;
+  border-radius: 22px;
+  border: 1px solid rgba(66,217,245,.18);
+  background: linear-gradient(110deg,rgba(34,151,190,.13),rgba(119,82,255,.13));
+}
+
+.highlight-banner h3 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.highlight-banner p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ================= FUTURE COMPONENTS ================= */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  margin-top: 20px;
+}
+
+.panel input,
+.panel textarea,
+.panel select,
+#chatInput,
+#calcDisplay {
+  width: 100%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: white;
+  padding: 13px 15px;
+  margin-top: 10px;
+}
+
+.panel button,
+.action-button {
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#9565ff,#477fff);
+  color: white;
+  padding: 12px 17px;
+  font-weight: 750;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.action-button:hover,
+.panel button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(125,95,255,.3);
+}
+
+.book-grid,
+.class-grid,
+.chapter-grid,
+.paper-grid,
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.book-card,
+.class-grid button,
+.chapter-grid button,
+.paper-grid button,
+.game-card {
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: white;
+  border-radius: 17px;
+  padding: 17px;
+  transition: .2s ease;
+  cursor: pointer;
+}
+
+.book-card:hover,
+.class-grid button:hover,
+.chapter-grid button:hover,
+.paper-grid button:hover,
+.game-card:hover {
+  border-color: var(--purple);
+  background: rgba(255,255,255,.1);
+  transform: translateY(-3px);
+}
+
+.quiz-progress {
+  width: 100%;
+  height: 7px;
+  background: rgba(255,255,255,.1);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,var(--purple),var(--cyan));
+  transition: width .3s;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 155px;
+}
+
+.game-card p,
+.game-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  margin-top: 60px;
+  padding: 28px 15px;
+  text-align: center;
+  color: #818ba6;
+  font-size: 12px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+footer strong {
+  color: #c6b3ff;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:760px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .nav {
+    width: 100%;
+    overflow-x: auto;
+    order: 3;
+    padding: 5px 0;
+  }
+
+  .nav button {
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 400px;
+  }
+
+  .hero-art {
+    right: -30px;
+    top: auto;
+    bottom: -60px;
+    transform: none;
+    font-size: 100px;
+    opacity: .25;
+  }
+
+  .hero::before {
+    right: -60px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width:420px) {
+  main {
+    width: 92%;
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.8px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="app">
-<header>
-<div class="brand"><div class="logo">∑</div><div><h1>MATH EXPEDITIONS</h1><p>Explore. Practise. Master.</p></div></div>
-<div class="header-tag">LEARNING STUDIO</div>
+
+<div class="background">
+  <div class="glow purple"></div>
+  <div class="glow blue"></div>
+  <div class="glow cyan"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">∑</div>
+    <div>MATH <span>EXPEDITIONS</span></div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('learn',this)">Learn</button>
+    <button onclick="showPage('doubt',this)">Ask Nova</button>
+    <button onclick="showPage('calculator',this)">Calculator</button>
+    <button onclick="showPage('arcade',this)">Game Arcade</button>
+  </nav>
 </header>
 
+<main>
+
 <section id="home" class="page active">
-<div class="hero">
-<div class="eyebrow">YOUR MATHEMATICS JOURNEY</div>
-<h2>Think bigger.<br>Go beyond numbers.</h2>
-<p>Build your mathematical skills with chapter-wise practice, interactive tools and fun challenges.</p>
-<div class="hero-actions"><button class="btn" onclick="showPage('learn')">Start learning →</button><button class="btn secondary" onclick="showPage('doubt')">Ask a doubt</button></div>
-</div>
-<div class="section-head"><h3>Your learning space</h3><span>Choose a destination</span></div>
-<div class="grid">
-<div class="feature"><div class="emoji">📚</div><h3>Learn to Solve</h3><p>Classes 8, 9 and 10. Chapter-wise practice papers from easy to hard.</p><button class="btn small" onclick="showPage('learn')">Explore</button></div>
-<div class="feature"><div class="emoji">🧮</div><h3>Calculator</h3><p>A simple calculator for everyday mathematical calculations.</p><button class="btn small secondary" onclick="showPage('calculator')">Open</button></div>
-<div class="feature"><div class="emoji">✨</div><h3>Ask Doubt</h3><p>Ask maths questions and get step-by-step help from the local reasoning tutor.</p><button class="btn small secondary" onclick="showPage('doubt')">Ask now</button></div>
-<div class="feature"><div class="emoji">🎮</div><h3>Game Arcade</h3><p>40 levels of quick maths, sequences, fractions and number challenges.</p><button class="btn small secondary" onclick="showPage('arcade')">Play</button></div>
-</div>
-<div class="section-head"><h3>Your progress</h3></div>
-<div class="panel"><div style="display:flex;justify-content:space-between"><strong>Practice papers completed</strong><strong id="homeCompleted">0</strong></div><div class="progress-track"><div class="progress-fill" id="homeProgress"></div></div><small class="muted">Complete papers to build your learning record on this device.</small></div>
+
+  <div class="hero">
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        ✦ YOUR PERSONAL LEARNING UNIVERSE
+      </div>
+
+      <h1>
+        Think bigger.<br>
+        <span class="gradient-text">Learn smarter.</span>
+      </h1>
+
+      <p>
+        Explore mathematics, solve challenging problems,
+        ask questions with Nova, and develop your skills
+        through interactive learning and games.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-button"
+          onclick="showPage('learn')">
+          Start Learning →
+        </button>
+
+        <button class="secondary-button"
+          onclick="showPage('doubt')">
+          Meet Nova ✦
+        </button>
+      </div>
+
+    </div>
+
+    <div class="hero-art">∑</div>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <strong>2</strong>
+      <span>Learning grades · 5–6</span>
+    </div>
+
+    <div class="stat-card">
+      <strong>30</strong>
+      <span>Practice papers per chapter</span>
+    </div>
+
+    <div class="stat-card">
+      <strong>40</strong>
+      <span>Mini arcade games</span>
+    </div>
+
+    <div class="stat-card">
+      <strong>∞</strong>
+      <span>Questions to explore</span>
+    </div>
+
+  </div>
+
+  <div class="features-section">
+
+    <div class="features-heading">
+      <div class="eyebrow">EXPLORE YOUR TOOLS</div>
+      <h2>Everything starts here.</h2>
+    </div>
+
+    <div class="feature-grid">
+
+      <button class="feature-card"
+        onclick="showPage('learn')">
+
+        <div class="feature-icon">📚</div>
+        <span class="arrow">↗</span>
+
+        <h3>Learn to Solve</h3>
+
+        <p>
+          Explore Class 5 and Class 6 mathematics,
+          chapters and practice papers.
+        </p>
+      </button>
+
+      <button class="feature-card"
+        onclick="showPage('doubt')">
+
+        <div class="feature-icon">✦</div>
+        <span class="arrow">↗</span>
+
+        <h3>Ask Nova</h3>
+
+        <p>
+          Your AI learning companion for explanations,
+          mathematics and programming.
+        </p>
+      </button>
+
+      <button class="feature-card"
+        onclick="showPage('calculator')">
+
+        <div class="feature-icon">🧮</div>
+        <span class="arrow">↗</span>
+
+        <h3>Smart Calculator</h3>
+
+        <p>
+          Calculate expressions and solve everyday
+          mathematical problems.
+        </p>
+      </button>
+
+      <button class="feature-card"
+        onclick="showPage('arcade')">
+
+        <div class="feature-icon">🎮</div>
+        <span class="arrow">↗</span>
+
+        <h3>Game Arcade</h3>
+
+        <p>
+          Play 40 mini-games featuring maths,
+          memory, logic and speed challenges.
+        </p>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="highlight-banner">
+    <div>
+      <h3>Your next discovery is one question away.</h3>
+      <p>
+        Practise, experiment, make mistakes and improve every day.
+      </p>
+    </div>
+
+    <button class="primary-button"
+      onclick="showPage('learn')">
+      Explore chapters →
+    </button>
+  </div>
+
 </section>
 
+
+<!-- =========================
+     MATH EXPEDITIONS
+     PART 2 — MAIN FEATURES
+========================= -->
+
+<!-- LEARN TO SOLVE -->
 <section id="learn" class="page">
-<button class="btn secondary small back" onclick="showPage('home')">← Home</button>
-<div class="section-head"><h3>Learn to Solve</h3><span>300 practice papers</span></div>
-<p class="muted">Chapter topics are based on commonly used R.S. Aggarwal mathematics topics. Check your textbook edition for the exact chapter order. Practice questions are original.</p>
-<div id="classList" class="class-grid"></div>
+
+  <div class="section-heading">
+    <span class="eyebrow">YOUR LEARNING SPACE</span>
+    <h1>Learn to <span class="gradient-text">Solve.</span></h1>
+    <p>Choose your class, textbook, chapter and practice paper.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Choose your class</h2>
+    <p class="muted">Select a standard from 6 to 10.</p>
+
+    <div class="class-grid" id="classSelector">
+      <button class="class-option" onclick="selectClass(6,this)">Class 6</button>
+      <button class="class-option" onclick="selectClass(7,this)">Class 7</button>
+      <button class="class-option" onclick="selectClass(8,this)">Class 8</button>
+      <button class="class-option" onclick="selectClass(9,this)">Class 9</button>
+      <button class="class-option" onclick="selectClass(10,this)">Class 10</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Choose your textbook</h2>
+    <p class="muted">Both books are available for every class.</p>
+
+    <div class="book-grid">
+      <button class="book-card" onclick="selectBook('RS Aggarwal',this)">
+        <span class="book-icon">📘</span>
+        <h3>RS Aggarwal</h3>
+        <p>Mathematics practice and concepts</p>
+        <span class="book-action">Explore book →</span>
+      </button>
+
+      <button class="book-card" onclick="selectBook('Ganita Prakash',this)">
+        <span class="book-icon">📗</span>
+        <h3>Ganita Prakash</h3>
+        <p>Mathematics learning and exploration</p>
+        <span class="book-action">Explore book →</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">YOUR CHAPTERS</span>
+        <h2 id="chapterHeading">Select a class and textbook</h2>
+      </div>
+      <span class="small-badge">10 Chapters</span>
+    </div>
+
+    <div id="chapterContainer" class="chapter-grid">
+      <div class="empty-state">
+        <span>📚</span>
+        <h3>Your chapter library</h3>
+        <p>Choose a class and textbook above to view chapters.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">PRACTICE ZONE</span>
+        <h2 id="paperHeading">Practice papers</h2>
+      </div>
+      <span class="small-badge">30 Papers / Chapter</span>
+    </div>
+
+    <div class="difficulty-legend">
+      <span class="difficulty easy">Easy · 1–10</span>
+      <span class="difficulty medium">Medium · 11–20</span>
+      <span class="difficulty hard">Hard · 21–30</span>
+    </div>
+
+    <div id="paperContainer" class="paper-grid">
+      <div class="empty-state">
+        <span>📝</span>
+        <h3>Choose a chapter first</h3>
+        <p>Each chapter contains 30 papers with increasing difficulty.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="quizPanel" style="display:none;">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">YOUR PRACTICE TEST</span>
+        <h2 id="quizTitle">Practice Paper</h2>
+      </div>
+      <span id="quizQuestionCount" class="small-badge">Question 1 of 10</span>
+    </div>
+
+    <div class="quiz-progress">
+      <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+    </div>
+
+    <div id="quizQuestionArea">
+      <h3 id="questionText">Your question will appear here.</h3>
+      <div id="answerOptions" class="answer-options"></div>
+    </div>
+
+    <div class="quiz-controls">
+      <button class="secondary-button" onclick="previousQuestion()">Previous</button>
+      <button class="primary-button" id="nextQuestionButton" onclick="nextQuestion()">Next Question</button>
+      <button class="primary-button" id="submitQuizButton" onclick="submitQuiz()" style="display:none;">Submit Paper</button>
+    </div>
+
+    <div id="quizResult" style="display:none;">
+      <h2>Paper completed!</h2>
+      <div class="result-grid">
+        <div class="result-card">
+          <strong id="resultMarks">0/10</strong>
+          <span>Marks</span>
+        </div>
+        <div class="result-card">
+          <strong id="resultPercentage">0%</strong>
+          <span>Percentage</span>
+        </div>
+        <div class="result-card">
+          <strong id="resultAccuracy">0%</strong>
+          <span>Accuracy</span>
+        </div>
+      </div>
+      <button class="primary-button" onclick="retryQuiz()">Try Again</button>
+      <button class="secondary-button" onclick="backToPapers()">Back to Papers</button>
+    </div>
+  </div>
+
 </section>
 
-<section id="chapters" class="page">
-<button class="btn secondary small back" onclick="showPage('learn')">← Classes</button>
-<div class="section-head"><h3 id="chapterHeading">Chapters</h3><span>10 chapters</span></div>
-<div id="chapterList" class="chapter-grid"></div>
-</section>
 
-<section id="papers" class="page">
-<button class="btn secondary small back" onclick="showPage('chapters')">← Chapters</button>
-<div class="section-head"><h3 id="paperHeading">Practice papers</h3><span>10 papers</span></div>
-<p class="muted">Each paper has five multiple-choice questions. Difficulty increases from easy to very hard.</p>
-<div id="paperList" class="paper-grid"></div>
-</section>
-
-<section id="quiz" class="page">
-<button class="btn secondary small back" onclick="leaveQuiz()">← Exit paper</button>
-<div class="panel">
-<div style="display:flex;justify-content:space-between;gap:10px"><span id="quizPaperName" class="question-number">PAPER 1</span><span id="quizCounter" class="muted">Question 1 of 5</span></div>
-<div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
-<div class="question-number" id="quizDifficulty">EASY</div>
-<div class="question-text" id="questionText"></div>
-<div id="answerOptions" class="answers"></div>
-<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn" id="nextQuestionButton" onclick="nextQuestion()" disabled>Next question →</button></div>
-</div>
-</section>
-
-<section id="results" class="page">
-<button class="btn secondary small back" onclick="showPage('papers')">← All papers</button>
-<div class="panel" style="text-align:center"><div class="eyebrow">PAPER COMPLETED</div><h2>Your result</h2><div class="result-score" id="resultScore">0/5</div><h3 id="resultPercent">0% accuracy</h3><p class="muted" id="resultMessage"></p><button class="btn" onclick="retryQuiz()">Try again</button> <button class="btn secondary" onclick="showPage('papers')">Choose another paper</button></div>
-<div class="section-head"><h3>Answer review</h3></div><div class="panel" id="reviewList"></div>
-</section>
-
-<section id="calculator" class="page">
-<button class="btn secondary small back" onclick="showPage('home')">← Home</button>
-<div class="section-head"><h3>Calculator</h3><span>Basic calculations</span></div>
-<div class="panel"><div class="calc-display" id="calcDisplay">0</div><div class="calc-grid">
-<button class="operator" onclick="calcClear()">AC</button><button class="operator" onclick="calcAppend('(')">(</button><button class="operator" onclick="calcAppend(')')">)</button><button class="operator" onclick="calcAppend('/')">÷</button>
-<button onclick="calcAppend('7')">7</button><button onclick="calcAppend('8')">8</button><button onclick="calcAppend('9')">9</button><button class="operator" onclick="calcAppend('*')">×</button>
-<button onclick="calcAppend('4')">4</button><button onclick="calcAppend('5')">5</button><button onclick="calcAppend('6')">6</button><button class="operator" onclick="calcAppend('-')">−</button>
-<button onclick="calcAppend('1')">1</button><button onclick="calcAppend('2')">2</button><button onclick="calcAppend('3')">3</button><button class="operator" onclick="calcAppend('+')">+</button>
-<button onclick="calcAppend('0')">0</button><button onclick="calcAppend('.')">.</button><button onclick="calcBack()">⌫</button><button class="operator" onclick="calcEquals()">=</button>
-</div></div>
-</section>
-
+<!-- ASK NOVA -->
 <section id="doubt" class="page">
-<button class="btn secondary small back" onclick="showPage('home')">← Home</button>
-<div class="section-head"><h3>Ask Doubt</h3><span>Local reasoning tutor</span></div>
-<div class="panel">
-<p class="muted">Ask a maths question by typing or speaking. The tutor works through supported problems and explains its steps.</p>
-<div class="chat-window" id="chatWindow">
-<div class="bubble bot">Hello! I'm your Math Expeditions reasoning tutor. Give me a maths problem to solve. You can ask me to calculate, solve equations, work with percentages, fractions, ratios, averages and more.</div>
-</div>
-<div class="chat-input">
-<input id="chatInput" placeholder="Ask a maths question..." onkeydown="if(event.key==='Enter')sendChat()">
-<button class="btn secondary" id="micButton" onclick="startListening()" title="Speak your question">🎙️</button>
-<button class="btn" onclick="sendChat()">Send</button>
-</div>
-<div class="voice-controls"><button class="btn secondary small" onclick="stopSpeaking()">🔇 Stop speaking</button><span id="voiceStatus">Voice ready</span></div>
-<div class="suggestions">
-<button onclick="suggest('Solve 3x + 5 = 20')">Solve an equation</button>
-<button onclick="suggest('What is 25% of 240?')">Percentages</button>
-<button onclick="suggest('Calculate 3/4 + 2/5')">Fractions</button>
-<button onclick="suggest('A right triangle has sides 3 and 4. Find the hypotenuse.')">Pythagoras</button>
-<button onclick="suggest('Find the mean of 12, 15, 18, 20')">Average</button>
-</div>
-</div>
+
+  <div class="section-heading">
+    <span class="eyebrow">YOUR AI LEARNING COMPANION</span>
+    <h1>Meet <span class="gradient-text">Nova.</span></h1>
+    <p>Ask questions. Explore ideas. Understand difficult concepts.</p>
+  </div>
+
+  <div class="chat-panel">
+
+    <div class="chat-header">
+      <div class="nova-avatar">
+        <span>✦</span>
+      </div>
+      <div class="nova-details">
+        <h2>Nova AI</h2>
+        <p id="chatStatus">
+          Local AI assistant · Checking device support...
+        </p>
+      </div>
+      <span class="nova-status-dot"></span>
+    </div>
+
+    <div class="chat-capabilities">
+      <span>Mathematics</span>
+      <span>Science</span>
+      <span>Programming</span>
+      <span>School subjects</span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message nova-message">
+        <div class="message-avatar">✦</div>
+        <div class="message-content">
+          <strong>Nova</strong>
+          <p>Hello! I'm Nova. Ask me a question, and I'll help you understand it step by step.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-thinking" id="chatThinking" style="display:none;">
+      <span></span><span></span><span></span>
+      <p>Nova is thinking...</p>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea
+        id="chatInput"
+        placeholder="Ask Nova anything..."
+        rows="2"
+        onkeydown="handleChatKeydown(event)"
+      ></textarea>
+
+      <div class="chat-actions">
+        <button class="icon-button" id="micButton" onclick="startSpeechRecognition()" title="Speak your question">
+          🎙️
+        </button>
+        <button class="icon-button" id="stopMicButton" onclick="stopSpeechRecognition()" title="Stop listening" style="display:none;">
+          ⏹
+        </button>
+        <button class="icon-button" id="speakToggleButton" onclick="toggleSpeech()" title="Toggle spoken responses">
+          🔊
+        </button>
+        <button class="primary-button send-button" id="sendButton" onclick="sendMessage()">
+          Send ↑
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <span>🎙️ Microphone access requires your permission.</span>
+      <button onclick="clearChat()">Clear conversation</button>
+    </div>
+
+    <div class="local-ai-notice">
+      <strong>Local AI information</strong>
+      <p>Nova is designed to use a downloadable on-device AI model. The first download requires internet access. Model availability and performance depend on browser and device support.</p>
+    </div>
+
+  </div>
 </section>
 
+
+<!-- CALCULATOR -->
+<section id="calculator" class="page">
+
+  <div class="section-heading">
+    <span class="eyebrow">MATH TOOLS</span>
+    <h1>Smart <span class="gradient-text">Calculator.</span></h1>
+    <p>Calculate, explore and solve mathematical expressions.</p>
+  </div>
+
+  <div class="calculator-layout">
+
+    <div class="calculator">
+      <div class="calculator-screen">
+        <div id="calcExpression" class="calc-expression">Ready</div>
+        <div id="calcDisplay" class="calc-display">0</div>
+      </div>
+
+      <div class="calculator-buttons">
+        <button class="calc-special" onclick="calculatorClear()">AC</button>
+        <button class="calc-special" onclick="calculatorDelete()">DEL</button>
+        <button class="calc-special" onclick="calculatorInput('%')">%</button>
+        <button class="calc-operator" onclick="calculatorInput('/')">÷</button>
+
+        <button onclick="calculatorInput('7')">7</button>
+        <button onclick="calculatorInput('8')">8</button>
+        <button onclick="calculatorInput('9')">9</button>
+        <button class="calc-operator" onclick="calculatorInput('*')">×</button>
+
+        <button onclick="calculatorInput('4')">4</button>
+        <button onclick="calculatorInput('5')">5</button>
+        <button onclick="calculatorInput('6')">6</button>
+        <button class="calc-operator" onclick="calculatorInput('-')">−</button>
+
+        <button onclick="calculatorInput('1')">1</button>
+        <button onclick="calculatorInput('2')">2</button>
+        <button onclick="calculatorInput('3')">3</button>
+        <button class="calc-operator" onclick="calculatorInput('+')">+</button>
+
+        <button onclick="calculatorInput('(')">(</button>
+        <button onclick="calculatorInput('0')">0</button>
+        <button onclick="calculatorInput('.')">.</button>
+        <button class="calc-equals" onclick="calculatorCalculate()">=</button>
+      </div>
+    </div>
+
+    <div class="panel calculator-tools">
+      <h2>More tools</h2>
+      <p class="muted">Quick mathematical operations.</p>
+
+      <div class="tool-grid">
+        <button onclick="calculatorInput('**2')">
+          <span> x² </span>
+          <small>Square</small>
+        </button>
+        <button onclick="calculatorInput('**3')">
+          <span> x³ </span>
+          <small>Cube</small>
+        </button>
+        <button onclick="calculatorInput('**0.5')">
+          <span> √x </span>
+          <small>Square root</small>
+        </button>
+        <button onclick="calculatorInput('**')">
+          <span> xʸ </span>
+          <small>Power</small>
+        </button>
+      </div>
+
+      <h3>Calculation history</h3>
+      <div id="calculatorHistory" class="calculator-history">
+        <p class="muted">Your calculations will appear here.</p>
+      </div>
+
+      <button class="secondary-button" onclick="clearCalculatorHistory()">Clear history</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- GAME ARCADE -->
 <section id="arcade" class="page">
-<button class="btn secondary small back" onclick="showPage('home')">← Home</button>
-<div class="section-head"><h3>Game Arcade</h3><span>40 challenges</span></div>
-<p class="muted">Eight game styles with five levels each. Try to solve each challenge.</p>
-<div id="arcadeList" class="paper-grid"></div>
+
+  <div class="section-heading">
+    <span class="eyebrow">PLAY · THINK · DISCOVER</span>
+    <h1>Game <span class="gradient-text">Arcade.</span></h1>
+    <p>Explore 40 mini-games across four exciting categories.</p>
+  </div>
+
+  <div class="arcade-stats">
+    <div class="stat-card">
+      <strong>40</strong>
+      <span>Games</span>
+    </div>
+    <div class="stat-card">
+      <strong>4</strong>
+      <span>Categories</span>
+    </div>
+    <div class="stat-card">
+      <strong id="arcadeScore">0</strong>
+      <span>Total Score</span>
+    </div>
+  </div>
+
+  <div class="arcade-toolbar">
+    <input
+      type="search"
+      id="gameSearch"
+      placeholder="Search games..."
+      oninput="filterGames()"
+    >
+
+    <div class="game-filters">
+      <button class="filter-button active" onclick="filterGameCategory('all',this)">All</button>
+      <button class="filter-button" onclick="filterGameCategory('math',this)">Math</button>
+      <button class="filter-button" onclick="filterGameCategory('logic',this)">Logic</button>
+      <button class="filter-button" onclick="filterGameCategory('speed',this)">Speed</button>
+      <button class="filter-button" onclick="filterGameCategory('fun',this)">Fun</button>
+    </div>
+  </div>
+
+  <div class="arcade-grid" id="gameGrid">
+
+    <!-- MATH GAMES -->
+    <button class="game-card" data-game="number-challenge" data-category="math" onclick="startGame('number-challenge')">
+      <span class="game-emoji">🔢</span>
+      <h3>Number Challenge</h3>
+      <p>Complete number challenges.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="mental-math" data-category="math" onclick="startGame('mental-math')">
+      <span class="game-emoji">🧠</span>
+      <h3>Mental Math</h3>
+      <p>Solve calculations mentally.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="multiplication-master" data-category="math" onclick="startGame('multiplication-master')">
+      <span class="game-emoji">✖️</span>
+      <h3>Multiplication Master</h3>
+      <p>Master multiplication challenges.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="fraction-frenzy" data-category="math" onclick="startGame('fraction-frenzy')">
+      <span class="game-emoji">🍕</span>
+      <h3>Fraction Frenzy</h3>
+      <p>Explore fractions through play.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="percentage-pro" data-category="math" onclick="startGame('percentage-pro')">
+      <span class="game-emoji">💯</span>
+      <h3>Percentage Pro</h3>
+      <p>Become a percentage expert.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="equation-solver" data-category="math" onclick="startGame('equation-solver')">
+      <span class="game-emoji">🧮</span>
+      <h3>Equation Solver</h3>
+      <p>Find the missing values.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="prime-hunter" data-category="math" onclick="startGame('prime-hunter')">
+      <span class="game-emoji">🔍</span>
+      <h3>Prime Hunter</h3>
+      <p>Discover prime numbers.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="square-sprint" data-category="math" onclick="startGame('square-sprint')">
+      <span class="game-emoji">🏁</span>
+      <h3>Square Sprint</h3>
+      <p>Race through square numbers.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="geometry-quiz" data-category="math" onclick="startGame('geometry-quiz')">
+      <span class="game-emoji">📐</span>
+      <h3>Geometry Quiz</h3>
+      <p>Explore shapes and angles.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="decimal-dash" data-category="math" onclick="startGame('decimal-dash')">
+      <span class="game-emoji">🔣</span>
+      <h3>Decimal Dash</h3>
+      <p>Race through decimal problems.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+
+    <!-- LOGIC GAMES -->
+    <button class="game-card" data-game="memory-challenge" data-category="logic" onclick="startGame('memory-challenge')">
+      <span class="game-emoji">🃏</span>
+      <h3>Memory Challenge</h3>
+      <p>Remember and match symbols.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="number-sequence" data-category="logic" onclick="startGame('number-sequence')">
+      <span class="game-emoji">🔢</span>
+      <h3>Number Sequence</h3>
+      <p>Find the next number.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="pattern-detective" data-category="logic" onclick="startGame('pattern-detective')">
+      <span class="game-emoji">🕵️</span>
+      <h3>Pattern Detective</h3>
+      <p>Discover hidden patterns.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="odd-one-out" data-category="logic" onclick="startGame('odd-one-out')">
+      <span class="game-emoji">🎯</span>
+      <h3>Odd One Out</h3>
+      <p>Find the different object.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="logic-grid" data-category="logic" onclick="startGame('logic-grid')">
+      <span class="game-emoji">🧩</span>
+      <h3>Logic Grid</h3>
+      <p>Solve grid-based puzzles.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="missing-number" data-category="logic" onclick="startGame('missing-number')">
+      <span class="game-emoji">❔</span>
+      <h3>Missing Number</h3>
+      <p>Complete the number puzzle.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="code-breaker" data-category="logic" onclick="startGame('code-breaker')">
+      <span class="game-emoji">🔐</span>
+      <h3>Code Breaker</h3>
+      <p>Crack the secret code.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="shape-puzzle" data-category="logic" onclick="startGame('shape-puzzle')">
+      <span class="game-emoji">🔷</span>
+      <h3>Shape Puzzle</h3>
+      <p>Complete shape challenges.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="sudoku-mini" data-category="logic" onclick="startGame('sudoku-mini')">
+      <span class="game-emoji">🔲</span>
+      <h3>Sudoku Mini</h3>
+      <p>Fill the mini Sudoku grid.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="brain-teaser" data-category="logic" onclick="startGame('brain-teaser')">
+      <span class="game-emoji">💡</span>
+      <h3>Brain Teaser</h3>
+      <p>Challenge your thinking.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+
+    <!-- SPEED GAMES -->
+    <button class="game-card" data-game="quick-addition" data-category="speed" onclick="startGame('quick-addition')">
+      <span class="game-emoji">➕</span>
+      <h3>Quick Addition</h3>
+      <p>Add numbers against the clock.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="quick-subtraction" data-category="speed" onclick="startGame('quick-subtraction')">
+      <span class="game-emoji">➖</span>
+      <h3>Quick Subtraction</h3>
+      <p>Solve subtraction quickly.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="speed-multiplication" data-category="speed" onclick="startGame('speed-multiplication')">
+      <span class="game-emoji">⚡</span>
+      <h3>Speed Multiplication</h3>
+      <p>Multiply before time runs out.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="division-dash" data-category="speed" onclick="startGame('division-dash')">
+      <span class="game-emoji">➗</span>
+      <h3>Division Dash</h3>
+      <p>Race through division questions.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="number-tap" data-category="speed" onclick="startGame('number-tap')">
+      <span class="game-emoji">👆</span>
+      <h3>Number Tap</h3>
+      <p>Tap numbers in the right order.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="reaction-challenge" data-category="speed" onclick="startGame('reaction-challenge')">
+      <span class="game-emoji">🚦</span>
+      <h3>Reaction Challenge</h3>
+      <p>Test your reaction time.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="fast-fractions" data-category="speed" onclick="startGame('fast-fractions')">
+      <span class="game-emoji">🍰</span>
+      <h3>Fast Fractions</h3>
+      <p>Compare fractions quickly.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="rapid-rounding" data-category="speed" onclick="startGame('rapid-rounding')">
+      <span class="game-emoji">🎲</span>
+      <h3>Rapid Rounding</h3>
+      <p>Round numbers under pressure.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="time-trial" data-category="speed" onclick="startGame('time-trial')">
+      <span class="game-emoji">⏱️</span>
+      <h3>Time Trial</h3>
+      <p>Complete a timed challenge.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="target-100" data-category="speed" onclick="startGame('target-100')">
+      <span class="game-emoji">🎯</span>
+      <h3>Target 100</h3>
+      <p>Reach the target number.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+
+    <!-- FUN GAMES -->
+    <button class="game-card" data-game="higher-lower" data-category="fun" onclick="startGame('higher-lower')">
+      <span class="game-emoji">⬆️</span>
+      <h3>Higher or Lower</h3>
+      <p>Predict the next number.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="dice-duel" data-category="fun" onclick="startGame('dice-duel')">
+      <span class="game-emoji">🎲</span>
+      <h3>Dice Duel</h3>
+      <p>Roll and compare scores.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="guess-number" data-category="fun" onclick="startGame('guess-number')">
+      <span class="game-emoji">🔮</span>
+      <h3>Guess the Number</h3>
+      <p>Find the hidden number.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="magic-square" data-category="fun" onclick="startGame('magic-square')">
+      <span class="game-emoji">✨</span>
+      <h3>Magic Square</h3>
+      <p>Complete the magic square.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="coin-counter" data-category="fun" onclick="startGame('coin-counter')">
+      <span class="game-emoji">🪙</span>
+      <h3>Coin Counter</h3>
+      <p>Count coins and make totals.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="word-math" data-category="fun" onclick="startGame('word-math')">
+      <span class="game-emoji">🔤</span>
+      <h3>Word Math</h3>
+      <p>Solve maths word puzzles.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="calendar-puzzle" data-category="fun" onclick="startGame('calendar-puzzle')">
+      <span class="game-emoji">📅</span>
+      <h3>Calendar Puzzle</h3>
+      <p>Crack calendar challenges.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="tower-of-numbers" data-category="fun" onclick="startGame('tower-of-numbers')">
+      <span class="game-emoji">🗼</span>
+      <h3>Tower of Numbers</h3>
+      <p>Build a number tower.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="treasure-maths" data-category="fun" onclick="startGame('treasure-maths')">
+      <span class="game-emoji">💎</span>
+      <h3>Treasure Maths</h3>
+      <p>Find treasure by solving puzzles.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+    <button class="game-card" data-game="ultimate-quiz" data-category="fun" onclick="startGame('ultimate-quiz')">
+      <span class="game-emoji">🏆</span>
+      <h3>Ultimate Quiz</h3>
+      <p>Take on the ultimate challenge.</p>
+      <span class="game-play">Play Game →</span>
+    </button>
+
+  </div>
+
+
+  <!-- GAME PLAY AREA -->
+  <div class="panel game-play-panel" id="gamePlayPanel" style="display:none;">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">ARCADE GAME</span>
+        <h2 id="activeGameTitle">Game</h2>
+      </div>
+      <button class="secondary-button" onclick="exitGame()">✕ Exit Game</button>
+    </div>
+
+    <div class="game-scoreboard">
+      <div>
+        <span>Score</span>
+        <strong id="activeGameScore">0</strong>
+      </div>
+      <div>
+        <span>Time</span>
+        <strong id="activeGameTime">--</strong>
+      </div>
+      <div>
+        <span>Level</span>
+        <strong id="activeGameLevel">1</strong>
+      </div>
+    </div>
+
+    <div id="gameCanvasArea" class="game-canvas-area">
+      <p>Select a game to begin your adventure.</p>
+    </div>
+
+    <div class="game-controls">
+      <button class="primary-button" id="gameStartButton" onclick="beginGame()">Start Game</button>
+      <button class="secondary-button" onclick="restartGame()">Restart</button>
+    </div>
+
+    <p id="gameMessage" class="game-message">Ready when you are!</p>
+  </div>
+
 </section>
 
-<section id="arcadePlay" class="page">
-<button class="btn secondary small back" onclick="showPage('arcade')">← Arcade</button>
-<div class="panel"><div class="question-number" id="arcadeLevel">LEVEL 1</div><h2 id="arcadeTitle">Quick Maths</h2><div class="arcade-question" id="arcadeQuestion">5 + 3</div><input id="arcadeAnswer" placeholder="Type your answer" inputmode="decimal"><button class="btn" style="width:100%;margin-top:12px" onclick="checkArcade()">Check answer</button><p id="arcadeFeedback" class="muted"></p><button class="btn secondary hidden" id="arcadeNext" onclick="nextArcade()">Next challenge →</button></div>
-</section>
-<footer>Math Expeditions · Learn something new every day</footer>
-</div>
+<!-- END OF PART 2 -->
+
+
+</main>
+
+<footer>
+  <strong>MATH EXPEDITIONS</strong>
+  <p style="margin-top:8px;">
+    Learn. Explore. Discover.made by mokshith g Gowda
+  </p>
+</footer>
+
+<!-- ==========================================
+     MATH EXPEDITIONS — PART 3
+     INTERACTION + LOCAL AI + QUIZZES + GAMES
+========================================== -->
+
+<style>
+/* PART 3 ADDITIONAL STYLES */
+
+.class-option,.book-card,.filter-button,.game-card,
+.calculator-buttons button,.tool-grid button {
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+
+.class-option:hover,.book-card:hover,.game-card:hover,
+.tool-grid button:hover {
+  transform:translateY(-4px);
+  border-color:rgba(149,101,255,.7);
+}
+
+.class-option.selected,.book-card.selected,.filter-button.active {
+  background:linear-gradient(135deg,rgba(149,101,255,.3),rgba(71,141,255,.2));
+  border-color:#9565ff;
+}
+
+.class-option,.filter-button {
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--surface);
+  padding:13px 18px;
+  border-radius:14px;
+  font-weight:700;
+}
+
+.book-card {
+  text-align:left;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--surface);
+  color:var(--text);
+}
+
+.book-icon {font-size:32px;}
+.book-action {color:var(--cyan);font-weight:700;}
+
+.muted {color:var(--muted);}
+.small-badge {
+  padding:7px 12px;
+  border-radius:20px;
+  background:rgba(149,101,255,.16);
+  color:#cbb8ff;
+  font-size:12px;
+}
+
+.empty-state {
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.empty-state span {font-size:35px;}
+
+.chapter-card,.paper-card {
+  text-align:left;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
+  color:var(--text);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.chapter-card:hover,.paper-card:hover {
+  transform:translateY(-3px);
+  border-color:var(--purple);
+}
+
+.chapter-card strong,.paper-card strong {display:block;margin-bottom:7px;}
+.chapter-card small,.paper-card small {color:var(--muted);}
+
+.difficulty-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:15px 0;
+}
+
+.difficulty {
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.difficulty.easy {background:rgba(52,211,153,.15);color:#6ee7b7;}
+.difficulty.medium {background:rgba(250,204,21,.15);color:#fde047;}
+.difficulty.hard {background:rgba(248,113,113,.15);color:#fca5a5;}
+
+.quiz-progress {
+  height:7px;
+  background:rgba(255,255,255,.1);
+  border-radius:20px;
+  overflow:hidden;
+  margin:18px 0;
+}
+
+.quiz-progress-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  transition:width .3s;
+}
+
+.answer-options {
+  display:grid;
+  gap:10px;
+  margin:20px 0;
+}
+
+.answer-option {
+  text-align:left;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  cursor:pointer;
+}
+
+.answer-option.selected {
+  border-color:var(--purple);
+  background:rgba(149,101,255,.2);
+}
+
+.quiz-controls,.game-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.result-grid,.arcade-stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.result-card,.stat-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:16px;
+  text-align:center;
+}
+
+.result-card strong,.stat-card strong {
+  display:block;
+  font-size:25px;
+  color:var(--cyan);
+}
+
+.result-card span,.stat-card span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.chat-panel {
+  max-width:900px;
+  margin:auto;
+  border:1px solid var(--border);
+  border-radius:24px;
+  background:rgba(15,19,39,.85);
+  overflow:hidden;
+}
+
+.chat-header {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:18px;
+  border-bottom:1px solid var(--border);
+}
+
+.nova-avatar {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  color:white;
+  background:linear-gradient(135deg,#9565ff,#478dff);
+  box-shadow:0 0 25px rgba(149,101,255,.4);
+}
+
+.nova-details {flex:1;}
+.nova-details h2 {margin:0;}
+.nova-details p {margin:4px 0 0;color:var(--muted);font-size:12px;}
+
+.nova-status-dot {
+  width:10px;
+  height:10px;
+  background:#34d399;
+  border-radius:50%;
+  box-shadow:0 0 12px #34d399;
+}
+
+.chat-capabilities {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:12px 18px;
+}
+
+.chat-capabilities span {
+  padding:6px 10px;
+  border-radius:20px;
+  background:rgba(149,101,255,.12);
+  color:#cbb8ff;
+  font-size:11px;
+}
+
+.chat-messages {
+  height:350px;
+  overflow-y:auto;
+  padding:18px;
+}
+
+.message {
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.message-avatar {
+  width:30px;
+  height:30px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(149,101,255,.2);
+}
+
+.message-content {
+  max-width:85%;
+  padding:12px 15px;
+  border-radius:15px;
+  background:rgba(255,255,255,.07);
+  overflow-wrap:anywhere;
+}
+
+.message-content p {white-space:pre-wrap;line-height:1.55;}
+.message-content strong {color:var(--cyan);}
+
+.user-message {justify-content:flex-end;}
+.user-message .message-content {background:rgba(71,141,255,.2);}
+
+.chat-thinking {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 18px 12px;
+  color:var(--muted);
+}
+
+.chat-thinking span {
+  width:7px;height:7px;border-radius:50%;
+  background:var(--purple);
+  animation:thinkingDot .8s infinite alternate;
+}
+
+.chat-thinking span:nth-child(2) {animation-delay:.2s;}
+.chat-thinking span:nth-child(3) {animation-delay:.4s;}
+
+@keyframes thinkingDot {
+  to {opacity:.25;transform:translateY(-5px);}
+}
+
+.chat-input-area {
+  margin:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+}
+
+.chat-input-area textarea {
+  width:100%;
+  resize:vertical;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  font:inherit;
+}
+
+.chat-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:10px;
+}
+
+.icon-button {
+  width:42px;height:42px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--surface);
+  cursor:pointer;
+}
+
+.chat-footer {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:0 18px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.chat-footer button {
+  background:none;border:0;color:var(--cyan);cursor:pointer;
+}
+
+.local-ai-notice {
+  padding:15px 18px;
+  background:rgba(71,141,255,.08);
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--muted);
+}
+
+.local-ai-notice strong {color:var(--cyan);}
+
+.calculator-layout {
+  display:grid;
+  grid-template-columns:minmax(280px,1fr) minmax(250px,1fr);
+  gap:20px;
+  max-width:850px;
+  margin:auto;
+}
+
+.calculator {
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:24px;
+  background:rgba(15,19,39,.9);
+}
+
+.calculator-screen {
+  padding:20px 12px;
+  text-align:right;
+  min-height:105px;
+  overflow:hidden;
+}
+
+.calc-expression {color:var(--muted);min-height:24px;}
+.calc-display {font-size:38px;font-weight:700;overflow-wrap:anywhere;}
+
+.calculator-buttons {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+}
+
+.calculator-buttons button {
+  min-height:55px;
+  border-radius:15px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.07);
+  color:var(--text);
+  font-size:18px;
+}
+
+.calculator-buttons button:active {transform:scale(.94);}
+.calculator-buttons .calc-special {color:#cbb8ff;background:rgba(149,101,255,.15);}
+.calculator-buttons .calc-operator {color:var(--cyan);background:rgba(71,141,255,.13);}
+.calculator-buttons .calc-equals {background:linear-gradient(135deg,#9565ff,#478dff);}
+
+.calculator-tools {align-self:start;}
+.tool-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0 25px;}
+.tool-grid button {padding:15px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);}
+.tool-grid button span {display:block;font-size:22px;color:var(--cyan);}
+.tool-grid button small {color:var(--muted);}
+.calculator-history {max-height:180px;overflow:auto;color:var(--muted);font-size:13px;}
+.history-item {padding:8px;border-bottom:1px solid var(--border);}
+
+.arcade-toolbar {margin:20px 0;}
+.arcade-toolbar input {
+  width:100%;padding:13px 15px;
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--border);border-radius:13px;
+  margin-bottom:12px;font:inherit;
+}
+.game-filters {display:flex;flex-wrap:wrap;gap:8px;}
+
+.game-card {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+  color:var(--text);
+}
+.game-emoji {font-size:30px;margin-bottom:10px;}
+.game-card h3 {margin:0 0 7px;}
+.game-card p {font-size:12px;color:var(--muted);flex:1;}
+.game-play {font-size:12px;color:var(--cyan);font-weight:700;}
+
+.game-scoreboard {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:15px 0;
+}
+.game-scoreboard div {
+  padding:12px;
+  background:var(--surface);
+  border-radius:12px;
+  text-align:center;
+}
+.game-scoreboard span {display:block;color:var(--muted);font-size:12px;}
+.game-scoreboard strong {font-size:22px;color:var(--cyan);}
+
+.game-canvas-area {
+  min-height:280px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:18px;
+  background:#080d20;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+
+.game-canvas-area canvas {
+  display:block;
+  width:100%;
+  max-width:600px;
+  height:auto;
+  border-radius:12px;
+  touch-action:none;
+}
+
+.game-message {color:var(--muted);}
+
+@media(max-width:700px) {
+  .calculator-layout {grid-template-columns:1fr;}
+  .result-grid,.arcade-stats {grid-template-columns:repeat(3,1fr);}
+  .chat-messages {height:300px;}
+}
+</style>
 
 <script>
-/* NAVIGATION */
-const pages=document.querySelectorAll(".page");
-function showPage(id){pages.forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+/* ==========================================
+   GLOBAL WEBSITE NAVIGATION
+========================================== */
 
-/* CURRICULUM */
-const curriculum={
-8:[["Rational Numbers","fraction"],["Exponents and Powers","exponent"],["Squares and Square Roots","square"],["Cubes and Cube Roots","cube"],["Playing with Numbers","number"],["Algebraic Expressions","algebra"],["Linear Equations","equation"],["Ratio and Proportion","ratio"],["Percentage and Profit-Loss","percent"],["Mensuration","mensuration"]],
-9:[["Number Systems","number"],["Polynomials","polynomial"],["Linear Equations in Two Variables","linear"],["Coordinate Geometry","coordinate"],["Lines and Angles","angle"],["Triangles","triangle"],["Quadrilaterals","quadrilateral"],["Areas of Parallelograms and Triangles","area"],["Surface Areas and Volumes","surface"],["Statistics and Probability","statistics"]],
-10:[["Real Numbers","number"],["Polynomials","polynomial"],["Pair of Linear Equations","linear"],["Quadratic Equations","quadratic"],["Arithmetic Progressions","sequence"],["Triangles","triangle"],["Coordinate Geometry","coordinate"],["Introduction to Trigonometry","trig"],["Circles","circle"],["Statistics and Probability","statistics"]]
+function showPage(pageId,button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const target = document.getElementById(pageId);
+  if (!target) return;
+
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const matching = [...document.querySelectorAll(".nav button")]
+      .find(btn => btn.getAttribute("onclick")?.includes("'" + pageId + "'"));
+    if (matching) matching.classList.add("active");
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function navigateTo(pageId) {
+  showPage(pageId);
+}
+
+
+/* ==========================================
+   LEARNING LIBRARY
+========================================== */
+
+let selectedClass = null;
+let selectedBook = null;
+let selectedChapter = null;
+let currentPaper = null;
+let currentQuestion = 0;
+let userAnswers = [];
+
+const chapterTopics = {
+  6: [
+    "Patterns in Mathematics",
+    "Lines and Angles",
+    "Number Play",
+    "Data Handling",
+    "Prime Time",
+    "Perimeter and Area",
+    "Fractions",
+    "Playing with Constructions",
+    "Symmetry",
+    "The Other Side of Zero"
+  ],
+  7: [
+    "Integers",
+    "Fractions and Decimals",
+    "Data Handling",
+    "Simple Equations",
+    "Lines and Angles",
+    "Triangles",
+    "Comparing Quantities",
+    "Rational Numbers",
+    "Perimeter and Area",
+    "Algebraic Expressions"
+  ],
+  8: [
+    "Rational Numbers",
+    "Linear Equations",
+    "Understanding Quadrilaterals",
+    "Data Handling",
+    "Squares and Square Roots",
+    "Cubes and Cube Roots",
+    "Comparing Quantities",
+    "Algebraic Expressions",
+    "Mensuration",
+    "Introduction to Graphs"
+  ],
+  9: [
+    "Number Systems",
+    "Polynomials",
+    "Coordinate Geometry",
+    "Linear Equations",
+    "Euclid's Geometry",
+    "Lines and Angles",
+    "Triangles",
+    "Quadrilaterals",
+    "Circles",
+    "Statistics"
+  ],
+  10: [
+    "Real Numbers",
+    "Polynomials",
+    "Pair of Linear Equations",
+    "Quadratic Equations",
+    "Arithmetic Progressions",
+    "Triangles",
+    "Coordinate Geometry",
+    "Introduction to Trigonometry",
+    "Circles",
+    "Statistics and Probability"
+  ]
 };
 
-let currentClass=8,currentChapter=0,currentPaper=1,questions=[],questionIndex=0,selectedAnswer=null,answers=[],lastPaperKey="";
-let completedPapers=JSON.parse(localStorage.getItem("me_completed")||"[]");
+function selectClass(grade,button) {
+  selectedClass = grade;
 
-function updateHomeProgress(){document.getElementById("homeCompleted").textContent=completedPapers.length;document.getElementById("homeProgress").style.width=(completedPapers.length/300*100)+"%"}
-function renderClasses(){const el=document.getElementById("classList");el.innerHTML="";[8,9,10].forEach(c=>{const b=document.createElement("button");b.className="select-card";b.innerHTML=`<strong>Class ${c}</strong><small>10 chapters · 100 practice papers</small>`;b.onclick=()=>openClass(c);el.appendChild(b)})}
-function openClass(c){currentClass=c;document.getElementById("chapterHeading").textContent=`Class ${c} · Chapters`;const el=document.getElementById("chapterList");el.innerHTML="";curriculum[c].forEach((ch,i)=>{const b=document.createElement("button");b.className="select-card chapter-card";b.innerHTML=`<div><strong>${i+1}. ${ch[0]}</strong><br><small>10 practice papers</small></div><span>›</span>`;b.onclick=()=>openChapter(i);el.appendChild(b)});showPage("chapters")}
-function openChapter(i){currentChapter=i;const chapter=curriculum[currentClass][i];document.getElementById("paperHeading").textContent=chapter[0];const el=document.getElementById("paperList");el.innerHTML="";for(let p=1;p<=10;p++){const b=document.createElement("button");b.className="select-card paper-card";const difficulty=p<=2?"EASY":p<=4?"MEDIUM":p<=6?"CHALLENGING":p<=8?"HARD":"VERY HARD";b.innerHTML=`<div><strong>Practice Paper ${p}</strong><br><small>5 questions · 5 marks</small></div><span class="level">${difficulty}</span>`;b.onclick=()=>startPaper(p);el.appendChild(b)}showPage("papers")}
+  document.querySelectorAll(".class-option").forEach(btn => {
+    btn.classList.remove("selected");
+  });
 
-/* QUESTION GENERATOR */
-function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
-function round(n){return Math.round(n*100)/100}
-function makeQuestion(text,answer){answer=round(Number(answer));const choices=new Set([answer]);while(choices.size<4){let delta=rand(1,Math.max(4,Math.ceil(Math.abs(answer)*.3)));let candidate=round(answer+(Math.random()<.5?-delta:delta));if(candidate!==answer)choices.add(candidate)}return{text,answer,options:[...choices].sort(()=>Math.random()-.5)}}
-function generateQuestion(type,difficulty){
-let a=rand(2,8+difficulty*3),b=rand(2,9+difficulty*3),c=rand(2,8+difficulty*2);
-switch(type){
-case"fraction":{let n=rand(1,5+difficulty),m=rand(1,5+difficulty),den=rand(2,8+difficulty),den2=den*rand(1,3);return makeQuestion(`Calculate: ${n}/${den} + ${m}/${den2}. Give your answer as a decimal.`,n/den+m/den2)}
-case"exponent":a=rand(2,4);b=rand(2,3+difficulty);return makeQuestion(`Evaluate ${a}^${b}.`,Math.pow(a,b));
-case"square":a=rand(2,12+difficulty*3);return makeQuestion(`What is the square of ${a}?`,a*a);
-case"cube":a=rand(2,6+difficulty);return makeQuestion(`What is the cube of ${a}?`,a*a*a);
-case"number":return makeQuestion(`A number is multiplied by ${a} and then ${b} is added. If the result is ${a*c+b}, what was the number?`,c);
-case"algebra":return makeQuestion(`If x = ${a}, find the value of ${b}x + ${c}.`,b*a+c);
-case"equation":return makeQuestion(`Solve: ${a}x + ${b} = ${a*c+b}. Find x.`,c);
-case"ratio":return makeQuestion(`A quantity of ${a+b} is divided in the ratio ${a}:${b}. What is the larger share?`,Math.max(a,b));
-case"percent":return makeQuestion(`Find ${a*5}% of ${b*10}.`,(a*5/100)*(b*10));
-case"mensuration":return makeQuestion(`A rectangle has length ${a+5} cm and breadth ${b} cm. Find its area in cm².`,(a+5)*b);
-case"polynomial":return makeQuestion(`If p(x) = x² + ${a}x + ${b}, find p(${c}).`,c*c+a*c+b);
-case"linear":return makeQuestion(`Solve the equation ${a}x + ${b} = ${a*c+b}. Find x.`,c);
-case"coordinate":return makeQuestion(`What is the distance between (${a}, 0) and (0, ${b})? Round to 2 decimal places.`,Math.sqrt(a*a+b*b));
-case"angle":return makeQuestion(`Two angles form a linear pair. One angle is ${a*10}°. Find the other angle.`,180-a*10);
-case"triangle":return makeQuestion(`A right triangle has perpendicular sides ${a} cm and ${b} cm. Find the square of its hypotenuse.`,a*a+b*b);
-case"quadrilateral":return makeQuestion(`Three angles of a quadrilateral are ${a*10}°, ${b*10}° and ${c*10}°. Find the fourth angle.`,360-(a+b+c)*10);
-case"area":return makeQuestion(`Find the area of a parallelogram with base ${a+4} cm and height ${b} cm.`,(a+4)*b);
-case"surface":return makeQuestion(`Find the volume of a cuboid of dimensions ${a}, ${b} and ${c} cm.`,a*b*c);
-case"statistics":return makeQuestion(`Find the mean of ${a}, ${b}, ${c} and ${a+b+c}.`,(2*(a+b+c))/4);
-case"quadratic":return makeQuestion(`For x² - ${a+b}x + ${a*b} = 0, what is the sum of its roots?`,a+b);
-case"sequence":return makeQuestion(`An arithmetic sequence starts at ${a} and increases by ${b} each time. What is its ${c}th term?`,a+(c-1)*b);
-case"trig":return makeQuestion(`In a right triangle, opposite side = ${a} and hypotenuse = ${b+a}. Find sin θ as a decimal.`,a/(b+a));
-case"circle":return makeQuestion(`A circle has radius ${a} cm. Find its circumference using π = 22/7.`,2*(22/7)*a);
-default:return makeQuestion(`Calculate ${a} × ${b} + ${c}.`,a*b+c);
-}
+  if (button) button.classList.add("selected");
+
+  document.querySelectorAll(".book-card").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  selectedBook = null;
+  selectedChapter = null;
+
+  document.getElementById("chapterHeading").textContent =
+    "Class " + grade + " — choose a textbook";
+
+  document.getElementById("chapterContainer").innerHTML =
+    '<div class="empty-state"><span>📚</span><h3>Choose your textbook</h3><p>Select RS Aggarwal or Ganita Prakash.</p></div>';
+
+  document.getElementById("paperContainer").innerHTML =
+    '<div class="empty-state"><span>📝</span><p>Choose a chapter to view practice papers.</p></div>';
+
+  document.getElementById("quizPanel").style.display = "none";
 }
 
-/* QUIZ ENGINE */
-function buildPaper(){return Array.from({length:5},()=>generateQuestion(curriculum[currentClass][currentChapter][1],Math.min(5,Math.ceil(currentPaper/2))))}
-function startPaper(p){currentPaper=p;lastPaperKey=`${currentClass}-${currentChapter}-${p}`;questions=buildPaper();questionIndex=0;answers=[];selectedAnswer=null;document.getElementById("quizPaperName").textContent=`CLASS ${currentClass} · PAPER ${p}`;renderQuestion();showPage("quiz")}
-function renderQuestion(){const q=questions[questionIndex];selectedAnswer=null;document.getElementById("quizCounter").textContent=`Question ${questionIndex+1} of 5`;document.getElementById("quizProgress").style.width=(questionIndex/5*100)+"%";document.getElementById("quizDifficulty").textContent=["EASY","EASY","MEDIUM","MEDIUM","HARD","HARD","VERY HARD","VERY HARD","EXPERT","EXPERT"][currentPaper-1];document.getElementById("questionText").textContent=q.text;const options=document.getElementById("answerOptions");options.innerHTML="";q.options.forEach((option,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=`${String.fromCharCode(65+i)}. ${option}`;btn.onclick=()=>{selectedAnswer=option;options.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");document.getElementById("nextQuestionButton").disabled=false};options.appendChild(btn)});document.getElementById("nextQuestionButton").disabled=true;document.getElementById("nextQuestionButton").textContent=questionIndex===4?"Finish paper":"Next question →"}
-function nextQuestion(){if(selectedAnswer===null)return;answers.push(selectedAnswer);if(questionIndex<4){questionIndex++;renderQuestion()}else finishQuiz()}
-function finishQuiz(){let score=0;questions.forEach((q,i)=>{if(Number(answers[i])===Number(q.answer))score++});if(!completedPapers.includes(lastPaperKey)){completedPapers.push(lastPaperKey);localStorage.setItem("me_completed",JSON.stringify(completedPapers))}updateHomeProgress();document.getElementById("resultScore").textContent=`${score}/5`;document.getElementById("resultPercent").textContent=`${score*20}% accuracy`;document.getElementById("resultMessage").textContent=score===5?"Outstanding! You answered every question correctly.":score>=3?"Good effort! Review the questions you missed and keep practising.":"Keep practising. Review the solutions below and try the paper again.";const review=document.getElementById("reviewList");review.innerHTML="";questions.forEach((q,i)=>{const correct=Number(answers[i])===Number(q.answer);const item=document.createElement("div");item.className="review-item";item.innerHTML=`<strong>Question ${i+1}</strong> · <span style="color:${correct?"#55d6a2":"#ff7185"}">${correct?"Correct":"Incorrect"}</span><br>${escapeHTML(q.text)}<br><span class="muted">Your answer: ${answers[i]} · Correct answer: ${q.answer}</span>`;review.appendChild(item)});showPage("results")}
-function retryQuiz(){startPaper(currentPaper)}function leaveQuiz(){showPage("papers")}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function selectBook(book,button) {
+  if (!selectedClass) {
+    alert("Please select your class first.");
+    return;
+  }
 
-/* CALCULATOR */
+  selectedBook = book;
+  selectedChapter = null;
+
+  document.querySelectorAll(".book-card").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  if (button) button.classList.add("selected");
+
+  renderChapters();
+
+  document.getElementById("paperContainer").innerHTML =
+    '<div class="empty-state"><span>📝</span><p>Select one of the chapters above.</p></div>';
+
+  document.getElementById("quizPanel").style.display = "none";
+}
+
+function renderChapters() {
+  const container = document.getElementById("chapterContainer");
+  const topics = chapterTopics[selectedClass];
+
+  document.getElementById("chapterHeading").textContent =
+    "Class " + selectedClass + " · " + selectedBook;
+
+  container.innerHTML = "";
+
+  topics.forEach((topic,index) => {
+    const card = document.createElement("button");
+    card.className = "chapter-card";
+    card.innerHTML =
+      "<strong>Chapter " + (index+1) + "</strong>" +
+      "<span>" + topic + "</span>" +
+      "<small>30 practice papers</small>";
+
+    card.addEventListener("click",() => selectChapter(index,topic));
+    container.appendChild(card);
+  });
+}
+
+function selectChapter(index,topic) {
+  selectedChapter = index;
+
+  document.getElementById("paperHeading").textContent =
+    "Chapter " + (index+1) + " · " + topic;
+
+  const container = document.getElementById("paperContainer");
+  container.innerHTML = "";
+
+  for (let i=1;i<=30;i++) {
+    let difficulty = i<=10 ? "Easy" : i<=20 ? "Medium" : "Hard";
+    let card = document.createElement("button");
+    card.className = "paper-card";
+
+    card.innerHTML =
+      "<strong>Practice Paper " + i + "</strong>" +
+      "<small>" + difficulty + " · 10 Questions · 10 Marks</small>";
+
+    card.addEventListener("click",() => startPaper(i));
+    container.appendChild(card);
+  }
+
+  document.getElementById("quizPanel").style.display = "none";
+}
+
+
+/* ==========================================
+   PRACTICE PAPER QUESTION GENERATOR
+   Original practice questions, not textbook
+   page reproductions.
+========================================== */
+
+function randomInt(min,max) {
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function makeQuestion(text,answer,wrongAnswers) {
+  const choices = [answer,...wrongAnswers];
+  const shuffled = choices.sort(() => Math.random()-.5);
+
+  return {
+    text,
+    choices:shuffled.map(String),
+    answer:String(answer)
+  };
+}
+
+function generateQuestion(grade,difficulty,index) {
+  const level = difficulty === "Easy" ? 1 :
+                difficulty === "Medium" ? 2 : 3;
+
+  const max = grade*10*level;
+  const a = randomInt(2,Math.max(10,max));
+  const b = randomInt(2,Math.max(8,max/2));
+
+  const type = index%10;
+
+  if (type===0) {
+    let answer=a+b;
+    return makeQuestion(a+" + "+b+" = ?",answer,[answer+2,answer-3,answer+5]);
+  }
+
+  if (type===1) {
+    let answer=Math.max(a,b)-Math.min(a,b);
+    return makeQuestion(Math.max(a,b)+" − "+Math.min(a,b)+" = ?",answer,[answer+2,answer+4,answer+7]);
+  }
+
+  if (type===2) {
+    let x=randomInt(2,12);
+    let y=randomInt(2,12*level);
+    let answer=x*y;
+    return makeQuestion(x+" × "+y+" = ?",answer,[answer+x,answer-y,answer+5]);
+  }
+
+  if (type===3) {
+    let x=randomInt(2,12);
+    let answer=x;
+    return makeQuestion((x*x)+" ÷ "+x+" = ?",answer,[x+1,x+2,x+4]);
+  }
+
+  if (type===4) {
+    let answer=a*2;
+    return makeQuestion("What is double "+a+"?",answer,[answer+2,answer+4,answer-2]);
+  }
+
+  if (type===5) {
+    let answer=a%2===0 ? "Even" : "Odd";
+    return makeQuestion("Is "+a+" an even or odd number?",answer,
+      [answer==="Even"?"Odd":"Even","Neither"]);
+  }
+
+  if (type===6) {
+    let answer=a*a;
+    return makeQuestion("What is "+a+" squared?",answer,[answer+1,answer+4,answer-1]);
+  }
+
+  if (type===7) {
+    let answer=randomInt(10,99);
+    let percentage=randomInt(10,50);
+    let result=Math.round(answer*percentage/100*100)/100;
+    return makeQuestion(percentage+"% of "+answer+" is?",result,
+      [result+5,result+10,Math.max(0,result-5)]);
+  }
+
+  if (type===8) {
+    let answer=a+b;
+    return makeQuestion("If x = "+a+" and y = "+b+", what is x + y?",answer,
+      [answer+2,answer-2,answer+5]);
+  }
+
+  let answer=a*b;
+  return makeQuestion("A rectangle has length "+a+" and breadth "+b+". What is its area?",answer,
+    [answer+a,answer+b,answer+2]);
+}
+
+function startPaper(paperNumber) {
+  if (selectedClass===null || !selectedBook || selectedChapter===null) {
+    alert("Please select a class, textbook and chapter.");
+    return;
+  }
+
+  const difficulty = paperNumber<=10 ? "Easy" :
+                     paperNumber<=20 ? "Medium" : "Hard";
+
+  currentPaper = {
+    number:paperNumber,
+    difficulty,
+    questions:Array.from({length:10},(_,i) =>
+      generateQuestion(selectedClass,difficulty,i)
+    )
+  };
+
+  currentQuestion=0;
+  userAnswers=Array(10).fill(null);
+
+  document.getElementById("quizPanel").style.display="block";
+  document.getElementById("quizResult").style.display="none";
+  document.getElementById("quizQuestionArea").style.display="block";
+
+  document.getElementById("quizTitle").textContent =
+    "Paper "+paperNumber+" · "+difficulty;
+
+  renderQuestion();
+
+  document.getElementById("quizPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function renderQuestion() {
+  const q=currentPaper.questions[currentQuestion];
+
+  document.getElementById("questionText").textContent =
+    "Q"+(currentQuestion+1)+". "+q.text;
+
+  document.getElementById("quizQuestionCount").textContent =
+    "Question "+(currentQuestion+1)+" of 10";
+
+  document.getElementById("quizProgressFill").style.width =
+    ((currentQuestion+1)/10*100)+"%";
+
+  const options=document.getElementById("answerOptions");
+  options.innerHTML="";
+
+  q.choices.forEach(choice => {
+    const button=document.createElement("button");
+    button.className="answer-option";
+    button.textContent=choice;
+
+    if (userAnswers[currentQuestion]===choice) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click",() => {
+      userAnswers[currentQuestion]=choice;
+      renderQuestion();
+    });
+
+    options.appendChild(button);
+  });
+
+  document.getElementById("nextQuestionButton").style.display =
+    currentQuestion===9 ? "none" : "inline-flex";
+
+  document.getElementById("submitQuizButton").style.display =
+    currentQuestion===9 ? "inline-flex" : "none";
+}
+
+function previousQuestion() {
+  if (currentQuestion>0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentQuestion<9) {
+    currentQuestion++;
+    renderQuestion();
+  }
+}
+
+function submitQuiz() {
+  let score=0;
+
+  currentPaper.questions.forEach((q,i) => {
+    if (userAnswers[i]===q.answer) score++;
+  });
+
+  const percentage=score*10;
+
+  document.getElementById("quizQuestionArea").style.display="none";
+  document.getElementById("quizResult").style.display="block";
+  document.getElementById("nextQuestionButton").style.display="none";
+  document.getElementById("submitQuizButton").style.display="none";
+
+  document.getElementById("resultMarks").textContent=score+"/10";
+  document.getElementById("resultPercentage").textContent=percentage+"%";
+  document.getElementById("resultAccuracy").textContent=percentage+"%";
+
+  savePaperResult(score,percentage);
+}
+
+function retryQuiz() {
+  if (!currentPaper) return;
+  startPaper(currentPaper.number);
+}
+
+function backToPapers() {
+  document.getElementById("quizPanel").style.display="none";
+  document.getElementById("paperContainer").scrollIntoView({behavior:"smooth"});
+}
+
+function savePaperResult(score,percentage) {
+  try {
+    const key="mathExpeditionsResults";
+    const old=JSON.parse(localStorage.getItem(key)||"[]");
+
+    old.push({
+      class:selectedClass,
+      book:selectedBook,
+      chapter:selectedChapter+1,
+      paper:currentPaper.number,
+      score,
+      percentage,
+      date:new Date().toISOString()
+    });
+
+    localStorage.setItem(key,JSON.stringify(old));
+  } catch(error) {
+    console.warn("Progress could not be saved.",error);
+  }
+}
+
+
+/* ==========================================
+   CALCULATOR — SAFE EXPRESSION PARSER
+========================================== */
+
 let calcValue="";
-function updateCalc(){document.getElementById("calcDisplay").textContent=calcValue||"0"}
-function calcAppend(v){calcValue+=v;updateCalc()}
-function calcClear(){calcValue="";updateCalc()}
-function calcBack(){calcValue=calcValue.slice(0,-1);updateCalc()}
-function calcEquals(){try{if(!calcValue||!/^[0-9+\-*/().\s]+$/.test(calcValue))throw Error();const result=Function('"use strict";return ('+calcValue+')')();if(!Number.isFinite(result))throw Error();calcValue=String(round(result));updateCalc()}catch(e){document.getElementById("calcDisplay").textContent="Invalid calculation";calcValue=""}}
+let calcHistory=[];
 
-/* ===================================================
-   LOCAL MATHEMATICAL REASONING ENGINE
-   This uses mathematical procedures rather than
-   keyword-only prepared replies.
-=================================================== */
-
-function fmt(n){
- if(!Number.isFinite(n))return String(n);
- return Number(n.toFixed(6)).toString();
+function updateCalculator() {
+  document.getElementById("calcDisplay").textContent=calcValue||"0";
 }
 
-/* Safe arithmetic parser: no eval or Function. */
-function tokenize(expression){
- const s=expression.replace(/\s+/g,"");
- const tokens=[];
- let i=0;
- while(i<s.length){
-  const rest=s.slice(i);
-  const number=rest.match(/^(?:\d+\.?\d*|\.\d+)/);
-  if(number){tokens.push({type:"number",value:Number(number[0])});i+=number[0].length;continue}
-  const ch=s[i];
-  if("+-*/^()".includes(ch)){tokens.push({type:ch,value:ch});i++;continue}
-  if(/[xX]/.test(ch)){tokens.push({type:"variable",value:"x"});i++;continue}
-  throw Error("I couldn't understand the symbol '"+ch+"'.");
- }
- /* Insert multiplication for forms such as 2x and 3(x+1). */
- const expanded=[];
- for(let j=0;j<tokens.length;j++){
-  const cur=tokens[j],prev=expanded[expanded.length-1];
-  if(prev&&(
-   (prev.type==="number"||prev.type==="variable"||prev.type===")")&&
-   (cur.type==="variable"||cur.type==="(")
-  ))expanded.push({type:"*",value:"*"});
-  expanded.push(cur);
- }
- return expanded;
+function calculatorInput(value) {
+  if (calcValue.length>70) return;
+  calcValue+=value;
+  updateCalculator();
 }
 
-function parseMath(expression,xValue=0){
- const t=tokenize(expression);
- let i=0;
- function primary(){
-  const token=t[i];
-  if(!token)throw Error("The expression is incomplete.");
-  if(token.type==="+"){i++;return primary()}
-  if(token.type==="-"){i++;return -primary()}
-  if(token.type==="number"){i++;return token.value}
-  if(token.type==="variable"){i++;return xValue}
-  if(token.type==="("){i++;const v=addSub();if(!t[i]||t[i].type!==")")throw Error("Missing closing bracket.");i++;return v}
-  throw Error("I expected a number or bracket.");
- }
- function power(){let v=primary();if(t[i]&&t[i].type==="^"){i++;v=Math.pow(v,power())}return v}
- function mulDiv(){let v=power();while(t[i]&&(t[i].type==="*"||t[i].type==="/")){const op=t[i++].type;const r=power();v=op==="*"?v*r:v/r}return v}
- function addSub(){let v=mulDiv();while(t[i]&&(t[i].type==="+"||t[i].type==="-")){const op=t[i++].type;const r=mulDiv();v=op==="+"?v+r:v-r}return v}
- const result=addSub();
- if(i!==t.length)throw Error("I couldn't interpret the whole expression.");
- if(!Number.isFinite(result))throw Error("That calculation is not defined.");
- return result;
+function calculatorClear() {
+  calcValue="";
+  document.getElementById("calcExpression").textContent="Ready";
+  updateCalculator();
 }
 
-function solveEquation(text){
- const cleaned=text.toLowerCase().replace(/,/g,"").replace(/solve|find|calculate|what is|please/g,"").replace(/=/g,"=").trim();
- const sides=cleaned.split("=");
- if(sides.length!==2)return null;
- const left0=parseMath(sides[0],0),left1=parseMath(sides[0],1),left2=parseMath(sides[0],2);
- const right0=parseMath(sides[1],0),right1=parseMath(sides[1],1),right2=parseMath(sides[1],2);
- const a=left1-left0-(right1-right0);
- const b=left0-right0;
- const curve=(left2-left0-2*(left1-left0))-(right2-right0-2*(right1-right0));
- if(Math.abs(curve)>1e-8)return {error:"This equation is not linear. My current local solver handles linear equations, not every higher-degree equation."};
- if(Math.abs(a)<1e-10)return {error:Math.abs(b)<1e-10?"Both sides are equal for every value of x.":"This equation has no solution."};
- const x=-b/a;
- return {x,a,b,left0,right0};
+function calculatorDelete() {
+  calcValue=calcValue.slice(0,-1);
+  updateCalculator();
 }
 
-function answerMathQuestion(raw){
- const original=raw.trim();
- const t=original.toLowerCase().replace(/,/g,"");
- const steps=[];
- let m;
-
- /* Equation solving */
- if(t.includes("=")&&(/[xX]/.test(t))){
-  const result=solveEquation(t);
-  if(result?.error)return "Let's examine the equation.\n\n"+result.error+"\n\nTry a linear equation such as 3x + 5 = 20.";
-  if(result){
-   steps.push("We start with: "+original);
-   steps.push("Move all terms to one side. This gives an equation of the form ax + b = 0.");
-   steps.push("The coefficient of x is "+fmt(result.a)+".");
-   steps.push("The constant term is "+fmt(result.b)+".");
-   steps.push("So "+fmt(result.a)+"x = "+fmt(-result.b)+".");
-   steps.push("Divide both sides by "+fmt(result.a)+".");
-   steps.push("Therefore x = "+fmt(result.x)+".");
-   steps.push("Check: substitute x = "+fmt(result.x)+" into the original equation. Both sides match.");
-   return "Let's solve this step by step.\n\n"+steps.join("\n\n");
+function tokenizeMath(expression) {
+  const tokens=expression.match(/\d*\.?\d+|[()+\-*/%]|\\*\\*/g);
+  if (!tokens || tokens.join("")!==expression.replace(/\s/g,"")) {
+    throw new Error("Invalid expression");
   }
- }
+  return tokens;
+}
 
- /* Percentage questions */
- m=t.match(/(-?\d+(?:\.\d+)?)\s*%\s*(?:of)\s*(-?\d+(?:\.\d+)?)/);
- if(m){
-  const p=Number(m[1]),n=Number(m[2]),r=p/100*n;
-  return `Let's calculate ${p}% of ${n}.\n\nStep 1: Convert the percentage into a fraction: ${p}/100.\n\nStep 2: Multiply by the number: (${p}/100) × ${n}.\n\nStep 3: Calculate ${p/100} × ${n}.\n\nAnswer: ${fmt(r)}.`;
- }
- m=t.match(/what percentage is\s+(-?\d+(?:\.\d+)?)\s+(?:of|out of)\s+(-?\d+(?:\.\d+)?)/);
- if(m){
-  const part=Number(m[1]),whole=Number(m[2]);
-  if(whole===0)return "The whole cannot be zero when calculating a percentage.";
-  return `We need to find what percentage ${part} is of ${whole}.\n\nFormula: (Part ÷ Whole) × 100.\n\nSubstitute: (${part} ÷ ${whole}) × 100.\n\nAnswer: ${fmt(part/whole*100)}%.`;
- }
+function evaluateMath(expression) {
+  const tokens=tokenizeMath(expression);
+  let position=0;
 
- /* Profit and loss */
- m=t.match(/(?:cost price|cp)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?).*?(?:selling price|sp)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
- if(m){
-  const cp=Number(m[1]),sp=Number(m[2]),difference=sp-cp;
-  if(difference>=0)return `Cost price = ${cp}.\nSelling price = ${sp}.\n\nProfit = Selling price − Cost price.\nProfit = ${sp} − ${cp} = ${fmt(difference)}.\n\nProfit percentage = (Profit ÷ Cost price) × 100.\n= (${fmt(difference)} ÷ ${cp}) × 100.\n\nAnswer: ${fmt(difference/cp*100)}% profit.`;
-  return `Cost price = ${cp}.\nSelling price = ${sp}.\n\nLoss = Cost price − Selling price.\nLoss = ${cp} − ${sp} = ${fmt(-difference)}.\n\nLoss percentage = (Loss ÷ Cost price) × 100.\n\nAnswer: ${fmt(-difference/cp*100)}% loss.`;
- }
+  function primary() {
+    const token=tokens[position++];
 
- /* Pythagoras */
- if(t.includes("hypotenuse")||t.includes("pythagoras")){
-  const ns=original.match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
-  if(ns.length>=2){
-   const [a,b]=ns;
-   const c=Math.sqrt(a*a+b*b);
-   return `Let's use Pythagoras' theorem.\n\nThe theorem says a² + b² = c², where c is the hypotenuse.\n\nStep 1: Substitute the shorter sides: ${a}² + ${b}² = c².\n\nStep 2: Square them: ${fmt(a*a)} + ${fmt(b*b)} = c².\n\nStep 3: Add: ${fmt(a*a+b*b)} = c².\n\nStep 4: Take the square root: c = √${fmt(a*a+b*b)}.\n\nAnswer: ${fmt(c)}.`;
+    if (token==="(") {
+      const value=addSub();
+      if (tokens[position++]!==")") throw new Error("Missing bracket");
+      return value;
+    }
+
+    if (token==="-") return -primary();
+    if (token==="+") return primary();
+
+    const number=Number(token);
+    if (!Number.isFinite(number)) throw new Error("Invalid number");
+
+    return number;
   }
-  return "Pythagoras' theorem is a² + b² = c². Give me the lengths of the two shorter sides and I can calculate the hypotenuse.";
- }
 
- /* Mean / average */
- if(t.includes("mean")||t.includes("average")){
-  const ns=original.match(/-?\d+(?:\.\d+)?/g)?.map(Number)||[];
-  if(ns.length>=2){
-   const sum=ns.reduce((a,b)=>a+b,0),mean=sum/ns.length;
-   return `Let's find the mean of ${ns.join(", ")}.\n\nStep 1: Add all the values.\n${ns.join(" + ")} = ${fmt(sum)}.\n\nStep 2: Count the values. There are ${ns.length} numbers.\n\nStep 3: Divide the sum by the count.\n${fmt(sum)} ÷ ${ns.length} = ${fmt(mean)}.\n\nAnswer: ${fmt(mean)}.`;
+  function power() {
+    let value=primary();
+    if (tokens[position]==="**") {
+      position++;
+      value=Math.pow(value,power());
+    }
+    return value;
   }
- }
 
- /* Ratio division */
- m=t.match(/divide\s+(\d+(?:\.\d+)?)\s+(?:in|into)\s+(?:the\s+)?ratio\s+(\d+)\s*:\s*(\d+)/);
- if(m){
-  const total=Number(m[1]),a=Number(m[2]),b=Number(m[3]),parts=a+b;
-  return `We need to divide ${total} in the ratio ${a}:${b}.\n\nStep 1: Add the ratio parts: ${a} + ${b} = ${parts}.\n\nStep 2: Find one part: ${total} ÷ ${parts} = ${fmt(total/parts)}.\n\nStep 3: First share: ${a} × ${fmt(total/parts)} = ${fmt(total*a/parts)}.\nSecond share: ${b} × ${fmt(total/parts)} = ${fmt(total*b/parts)}.\n\nAnswer: ${fmt(total*a/parts)} and ${fmt(total*b/parts)}.`;
- }
+  function multiplyDivide() {
+    let value=power();
 
- /* Fraction addition and subtraction */
- m=t.match(/(-?\d+)\s*\/\s*(\d+)\s*([+-])\s*(-?\d+)\s*\/\s*(\d+)/);
- if(m){
-  const a=Number(m[1]),b=Number(m[2]),op=m[3],c=Number(m[4]),d=Number(m[5]);
-  if(b===0||d===0)return "A fraction's denominator cannot be zero.";
-  const numerator=op==="+"?a*d+c*b:a*d-c*b,denominator=b*d,gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x),g=gcd(numerator,denominator)||1;
-  return `Let's calculate ${a}/${b} ${op} ${c}/${d}.\n\nStep 1: Find a common denominator. We can use ${b} × ${d} = ${denominator}.\n\nStep 2: Convert the fractions: ${a*d}/${denominator} ${op} ${c*b}/${denominator}.\n\nStep 3: ${op==="+"?"Add":"Subtract"} the numerators: ${numerator}/${denominator}.\n\nStep 4: Simplify the fraction by dividing the numerator and denominator by ${g}.\n\nAnswer: ${numerator/g}/${denominator/g} = ${fmt(numerator/denominator)}.`;
- }
+    while (tokens[position]==="*" || tokens[position]==="/" || tokens[position]==="%") {
+      const operator=tokens[position++];
 
- /* Square root */
- m=t.match(/(?:square root of|sqrt\s*)\s*(\d+(?:\.\d+)?)/);
- if(m){
-  const n=Number(m[1]);
-  return `We need the square root of ${n}.\n\nA square root is a number which, when multiplied by itself, gives the original number.\n\n√${n} = ${fmt(Math.sqrt(n))}.\n\nCheck: ${fmt(Math.sqrt(n))} × ${fmt(Math.sqrt(n))} ≈ ${fmt(n)}.`;
- }
+      if (operator==="*") value*=power();
+      if (operator==="/") {
+        const next=power();
+        if (next===0) throw new Error("Cannot divide by zero");
+        value/=next;
+      }
+      if (operator==="%") value%=power();
+    }
 
- /* Arithmetic expression */
- let expression=original
-  .replace(/what is|calculate|evaluate|solve|please|answer|equals|equal to/gi,"")
-  .replace(/×/g,"*").replace(/÷/g,"/")
-  .replace(/\bmultiplied by\b/gi,"*").replace(/\btimes\b/gi,"*")
-  .replace(/\bdivided by\b/gi,"/").replace(/\bplus\b/gi,"+")
-  .replace(/\bminus\b/gi,"-").replace(/\bto the power of\b/gi,"^")
-  .replace(/[?=]/g,"").trim();
+    return value;
+  }
 
- if(/^[\d\s.+\-*/^()]+$/.test(expression)&&/\d/.test(expression)){
-  try{
-   const result=parseMath(expression);
-   return `Let's work through this calculation.\n\nExpression: ${expression}.\n\nStep 1: Follow the order of operations. Brackets first, then powers, then multiplication and division, and finally addition and subtraction.\n\nStep 2: Evaluate the expression carefully.\n\nAnswer: ${fmt(result)}.`;
-  }catch(e){}
- }
+  function addSub() {
+    let value=multiplyDivide();
 
- /* Basic concept explanations */
- if(t.includes("percentage")||t.includes("percent"))
-  return "A percentage means a number out of 100.\n\nFormula: Percentage = (Part ÷ Whole) × 100.\n\nFor example, 20% of 150 means 20/100 × 150 = 30.\n\nYou can give me a particular percentage problem and I will calculate it step by step.";
- if(t.includes("fraction"))
-  return "A fraction represents part of a whole. The top number is the numerator and the bottom number is the denominator.\n\nFor addition, first find a common denominator. For multiplication, multiply the numerators together and the denominators together.\n\nGive me a fraction problem and I can work it through.";
- if(t.includes("equation"))
-  return "An equation states that two expressions are equal. To solve it, isolate the unknown by performing the same operation on both sides.\n\nExample: 2x + 4 = 12.\nSubtract 4 from both sides: 2x = 8.\nDivide both sides by 2: x = 4.\n\nTry giving me an equation to solve.";
- if(t.includes("derivative")||t.includes("differentiat"))
-  return "Differentiation is a calculus method for finding a rate of change.\n\nFor example, if f(x) = x², its derivative is f'(x) = 2x.\n\nThis tells us the slope of the function at each value of x.";
- if(t.includes("integrat"))
-  return "Integration is a calculus process used to find accumulated quantities and reverse differentiation.\n\nFor example, the integral of 2x is x² + C, where C is a constant.";
- if(t.includes("hello")||t.includes("hi"))return "Hello! Give me a maths problem and I will try to solve it step by step.";
+    while (tokens[position]==="+" || tokens[position]==="-") {
+      const operator=tokens[position++];
+      const next=multiplyDivide();
+      value=operator==="+" ? value+next : value-next;
+    }
 
- return "I couldn't confidently solve that question yet.\n\nMy local reasoning engine currently supports:\n• Arithmetic expressions and order of operations\n• Linear equations in x\n• Percentages\n• Profit and loss when you provide cost price and selling price\n• Pythagoras' theorem\n• Fractions with addition and subtraction\n• Ratios\n• Mean and average\n• Square roots\n\nTry giving me a specific problem, for example: Solve 4x + 7 = 31.";
+    return value;
+  }
+
+  const result=addSub();
+
+  if (position!==tokens.length || !Number.isFinite(result)) {
+    throw new Error("Invalid calculation");
+  }
+
+  return result;
 }
 
-/* CHAT INTERFACE */
-function addBubble(text,who){
- const div=document.createElement("div");
- div.className="bubble "+who;
- div.textContent=text;
- const win=document.getElementById("chatWindow");
- win.appendChild(div);
- win.scrollTop=win.scrollHeight;
- return div;
-}
-function suggest(t){document.getElementById("chatInput").value=t;sendChat()}
-let thinkingTimer=null;
-function sendChat(){
- const input=document.getElementById("chatInput");
- const text=input.value.trim();
- if(!text)return;
- if(isListening&&recognition)recognition.stop();
- stopSpeaking(false);
- addBubble(text,"user");
- input.value="";
- const thinkingBubble=addBubble("Working through the problem...","bot");
- thinkingBubble.innerHTML='<span class="thinking">Analysing the problem and calculating</span>';
- document.getElementById("voiceStatus").textContent="Thinking...";
- setTimeout(()=>{
-  const answer=answerMathQuestion(text);
-  thinkingBubble.textContent=answer;
-  const win=document.getElementById("chatWindow");
-  win.scrollTop=win.scrollHeight;
-  speakAnswer(answer);
- },350);
+function calculatorCalculate() {
+  if (!calcValue) return;
+
+  try {
+    const expression=calcValue;
+    const result=evaluateMath(expression);
+
+    document.getElementById("calcExpression").textContent=expression+" =";
+    calcValue=String(Number(result.toPrecision(12)));
+    updateCalculator();
+
+    calcHistory.unshift({expression,result:calcValue});
+    renderCalculatorHistory();
+  } catch(error) {
+    document.getElementById("calcExpression").textContent="Check your expression";
+  }
 }
 
-/* SPEECH TO TEXT */
-let recognition=null,isListening=false;
-function startListening(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  document.getElementById("voiceStatus").textContent="Speech recognition is not supported in this browser. Try your iPad keyboard dictation.";
-  return;
- }
- if(isListening){if(recognition)recognition.stop();return}
- try{
-  recognition=new SpeechRecognition();
-  recognition.lang="en-IN";
-  recognition.continuous=false;
-  recognition.interimResults=true;
-  recognition.maxAlternatives=1;
-  recognition.onstart=()=>{
-   isListening=true;
-   document.getElementById("micButton").textContent="⏹️";
-   document.getElementById("voiceStatus").textContent="Listening...";
+function renderCalculatorHistory() {
+  const container=document.getElementById("calculatorHistory");
+
+  if (!calcHistory.length) {
+    container.innerHTML="<p class='muted'>Your calculations will appear here.</p>";
+    return;
+  }
+
+  container.innerHTML="";
+
+  calcHistory.slice(0,20).forEach(item => {
+    const row=document.createElement("div");
+    row.className="history-item";
+    row.textContent=item.expression+" = "+item.result;
+    container.appendChild(row);
+  });
+}
+
+function clearCalculatorHistory() {
+  calcHistory=[];
+  renderCalculatorHistory();
+}
+
+
+/* ==========================================
+   NOVA — REAL LOCAL AI
+   WebLLM + WebGPU
+========================================== */
+
+let novaEngine=null;
+let novaLoading=false;
+let novaSpeechEnabled=true;
+let novaRecognition=null;
+let novaConversation=[];
+let novaModelReady=false;
+
+const NOVA_MODEL_FAMILY="Qwen2.5-0.5B";
+
+function setNovaStatus(message) {
+  const status=document.getElementById("chatStatus");
+  if (status) status.textContent=message;
+}
+
+async function loadNovaModel() {
+  if (novaEngine || novaLoading) return;
+
+  if (!navigator.gpu) {
+    setNovaStatus("WebGPU unavailable — local AI cannot run in this browser.");
+    addNovaMessage(
+      "Local AI is not available because this browser does not expose WebGPU. Try a compatible browser and device. No fake AI responses will be generated.",
+      false
+    );
+    return;
+  }
+
+  novaLoading=true;
+  setNovaStatus("Loading local AI engine...");
+
+  const send=document.getElementById("sendButton");
+  if (send) send.disabled=true;
+
+  try {
+    const webllm=await import("https://esm.run/@mlc-ai/web-llm");
+
+    const modelRecord=webllm.prebuiltAppConfig.model_list.find(
+      item=>item.model_id.includes(NOVA_MODEL_FAMILY)
+    );
+
+    if (!modelRecord) {
+      throw new Error("A compatible small model was not found in the model list.");
+    }
+
+    novaEngine=await webllm.CreateMLCEngine(
+      modelRecord.model_id,
+      {
+        initProgressCallback:progress=>{
+          const message=progress?.text || "Preparing local model...";
+          setNovaStatus(message);
+        }
+      }
+    );
+
+    novaModelReady=true;
+    setNovaStatus("Local AI ready · Running on this device");
+
+    addNovaMessage(
+      "I'm ready. Ask me a maths, science, programming or school question.",
+      false
+    );
+
+  } catch(error) {
+    console.error("Nova local model error:",error);
+    novaEngine=null;
+    novaModelReady=false;
+    setNovaStatus("Local model could not load.");
+
+    addNovaMessage(
+      "I couldn't load the local AI model. Check your internet connection for the first download, browser WebGPU support and available device memory. Error: "+error.message,
+      false
+    );
+
+  } finally {
+    novaLoading=false;
+    if (send) send.disabled=false;
+  }
+}
+
+function addNovaMessage(message,isUser) {
+  const container=document.getElementById("chatMessages");
+  const row=document.createElement("div");
+
+  row.className=isUser ? "message user-message" : "message nova-message";
+
+  const avatar=document.createElement("div");
+  avatar.className="message-avatar";
+  avatar.textContent=isUser ? "You" : "✦";
+
+  const content=document.createElement("div");
+  content.className="message-content";
+
+  const name=document.createElement("strong");
+  name.textContent=isUser ? "You" : "Nova";
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=message;
+
+  content.append(name,paragraph);
+  row.append(avatar,content);
+  container.appendChild(row);
+
+  container.scrollTop=container.scrollHeight;
+
+  return paragraph;
+}
+
+function setThinking(active) {
+  const indicator=document.getElementById("chatThinking");
+  if (indicator) indicator.style.display=active ? "flex" : "none";
+}
+
+async function sendMessage() {
+  const input=document.getElementById("chatInput");
+  const message=input.value.trim();
+
+  if (!message) return;
+
+  addNovaMessage(message,true);
+  input.value="";
+
+  if (!novaEngine) {
+    addNovaMessage(
+      "The local AI model is not ready yet. Please wait for it to load, or check the browser compatibility message above.",
+      false
+    );
+
+    if (!novaLoading) loadNovaModel();
+    return;
+  }
+
+  novaConversation.push({role:"user",content:message});
+  setThinking(true);
+
+  const button=document.getElementById("sendButton");
+  button.disabled=true;
+
+  try {
+    const messages=[
+      {
+        role:"system",
+        content:
+          "You are Nova, a helpful educational AI tutor for a school student. Explain clearly and step by step. Help with mathematics, science, programming and general school subjects. Ask a clarifying question if needed. Do not claim certainty when unsure. Keep explanations age-appropriate."
+      },
+      ...novaConversation.slice(-12)
+    ];
+
+    const response=await novaEngine.chat.completions.create({
+      messages,
+      temperature:0.6,
+      max_tokens:700
+    });
+
+    const answer=response.choices?.[0]?.message?.content?.trim();
+
+    if (!answer) throw new Error("The model returned an empty answer.");
+
+    novaConversation.push({role:"assistant",content:answer});
+    addNovaMessage(answer,false);
+
+    if (novaSpeechEnabled) speakNova(answer);
+
+  } catch(error) {
+    console.error(error);
+    addNovaMessage(
+      "I couldn't generate an answer. Please try again. "+error.message,
+      false
+    );
+  } finally {
+    setThinking(false);
+    button.disabled=false;
+  }
+}
+
+function handleChatKeydown(event) {
+  if (event.key==="Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+function clearChat() {
+  novaConversation=[];
+  window.speechSynthesis?.cancel();
+
+  document.getElementById("chatMessages").innerHTML="";
+  addNovaMessage("Conversation cleared. What would you like to explore?",false);
+}
+
+function toggleSpeech() {
+  novaSpeechEnabled=!novaSpeechEnabled;
+
+  const button=document.getElementById("speakToggleButton");
+  button.textContent=novaSpeechEnabled ? "🔊" : "🔇";
+
+  if (!novaSpeechEnabled) {
+    window.speechSynthesis?.cancel();
+  }
+}
+
+function speakNova(text) {
+  if (!("speechSynthesis" in window)) {
+    setNovaStatus("Local AI ready · Spoken responses unavailable in this browser");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const cleanText=text
+    .replace(/```[\s\S]*?```/g," Code block omitted. ")
+    .replace(/[*_#`]/g,"");
+
+  const utterance=new SpeechSynthesisUtterance(cleanText);
+  utterance.lang="en-IN";
+  utterance.rate=0.95;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+
+/* ==========================================
+   NOVA SPEECH-TO-TEXT
+========================================== */
+
+async function startSpeechRecognition() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    setNovaStatus("Speech recognition is not supported by this browser.");
+    alert("Speech-to-text is not supported by this browser. Try a browser that supports Web Speech recognition.");
+    return;
+  }
+
+  try {
+    if (navigator.mediaDevices?.getUserMedia) {
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      stream.getTracks().forEach(track=>track.stop());
+    } else {
+      throw new Error("Microphone access requires a supported secure connection.");
+    }
+
+    if (novaRecognition) {
+      novaRecognition.stop();
+    }
+
+    novaRecognition=new SpeechRecognition();
+    novaRecognition.lang="en-IN";
+    novaRecognition.continuous=false;
+    novaRecognition.interimResults=true;
+
+    const input=document.getElementById("chatInput");
+    const mic=document.getElementById("micButton");
+    const stop=document.getElementById("stopMicButton");
+
+    mic.style.display="none";
+    stop.style.display="inline-block";
+    setNovaStatus("Listening...");
+
+    novaRecognition.onresult=event=>{
+      let finalText="";
+      let interimText="";
+
+      for (let i=event.resultIndex;i<event.results.length;i++) {
+        if (event.results[i].isFinal) {
+          finalText+=event.results[i][0].transcript;
+        } else {
+          interimText+=event.results[i][0].transcript;
+        }
+      }
+
+      input.value=finalText || interimText;
+    };
+
+    novaRecognition.onerror=event=>{
+      setNovaStatus("Speech recognition error: "+event.error);
+    };
+
+    novaRecognition.onend=()=>{
+      mic.style.display="inline-block";
+      stop.style.display="none";
+      setNovaStatus(novaModelReady ? "Local AI ready" : "Waiting for local AI");
+    };
+
+    novaRecognition.start();
+
+  } catch(error) {
+    console.error(error);
+    alert("Microphone permission was not granted or is unavailable: "+error.message);
+    setNovaStatus("Microphone unavailable.");
+  }
+}
+
+function stopSpeechRecognition() {
+  if (novaRecognition) novaRecognition.stop();
+}
+
+
+/* ==========================================
+   GAME ARCADE — 40 PLAYABLE 2D MINI GAMES
+   Eight game mechanics, varied by game.
+========================================== */
+
+const gameNames = [
+  "Number Challenge","Mental Math","Multiplication Master","Fraction Frenzy",
+  "Percentage Pro","Equation Solver","Prime Hunter","Square Sprint",
+  "Geometry Quiz","Decimal Dash",
+  "Memory Challenge","Number Sequence","Pattern Detective","Odd One Out",
+  "Logic Grid","Missing Number","Code Breaker","Shape Puzzle",
+  "Sudoku Mini","Brain Teaser",
+  "Quick Addition","Quick Subtraction","Speed Multiplication","Division Dash",
+  "Number Tap","Reaction Challenge","Fast Fractions","Rapid Rounding",
+  "Time Trial","Target 100",
+  "Higher or Lower","Dice Duel","Guess the Number","Magic Square",
+  "Coin Counter","Word Math","Calendar Puzzle","Tower of Numbers",
+  "Treasure Maths","Ultimate Quiz"
+];
+
+let activeGameId=null;
+let activeGameIndex=0;
+let activeGameScore=0;
+let activeGameLevel=1;
+let activeGameTimer=null;
+let activeGameSeconds=30;
+let gameCanvas=null;
+let gameContext=null;
+let gameAnimation=null;
+let gameState={};
+let arcadeTotalScore=0;
+
+function filterGameCategory(category,button) {
+  document.querySelectorAll(".filter-button").forEach(btn=>btn.classList.remove("active"));
+  if (button) button.classList.add("active");
+
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const visible=category==="all" || card.dataset.category===category;
+    card.style.display=visible ? "flex" : "none";
+  });
+}
+
+function filterGames() {
+  const query=document.getElementById("gameSearch").value.toLowerCase();
+
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const matches=card.textContent.toLowerCase().includes(query);
+    card.style.display=matches ? "flex" : "none";
+  });
+}
+
+function startGame(gameId) {
+  exitGame();
+
+  activeGameId=gameId;
+  activeGameIndex=gameNames.findIndex(name=>
+    name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")===gameId
+  );
+
+  if (activeGameIndex<0) activeGameIndex=0;
+
+  document.getElementById("gamePlayPanel").style.display="block";
+  document.getElementById("activeGameTitle").textContent=gameNames[activeGameIndex];
+  document.getElementById("activeGameScore").textContent="0";
+  document.getElementById("activeGameLevel").textContent="1";
+  document.getElementById("activeGameTime").textContent="30";
+  document.getElementById("gameMessage").textContent="Press Start Game to play.";
+
+  document.getElementById("gameCanvasArea").innerHTML=
+    "<p>Get ready for "+gameNames[activeGameIndex]+"!</p>";
+
+  document.getElementById("gamePlayPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function beginGame() {
+  clearInterval(activeGameTimer);
+  cancelAnimationFrame(gameAnimation);
+
+  activeGameScore=0;
+  activeGameLevel=1;
+  activeGameSeconds=30;
+
+  gameState={
+    player:{x:280,y:230,w:30,h:30},
+    target:{x:randomInt(40,540),y:randomInt(40,240),r:15},
+    objects:[],
+    keys:{},
+    hits:0,
+    running:true,
+    direction:1,
+    paddleX:250,
+    ball:{x:300,y:160,dx:3,dy:3,r:9},
+    mazeX:1,
+    mazeY:1,
+    memorySequence:[],
+    memoryIndex:0
   };
-  recognition.onresult=(event)=>{
-   let transcript="";
-   for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;
-   document.getElementById("chatInput").value=transcript;
-   if(event.results[event.results.length-1].isFinal)document.getElementById("voiceStatus").textContent="Speech recognised. Press Send.";
-  };
-  recognition.onerror=(event)=>{
-   let msg="Could not recognise speech. Try again.";
-   if(event.error==="not-allowed"||event.error==="service-not-allowed")msg="Microphone permission denied. Allow microphone access.";
-   else if(event.error==="no-speech")msg="No speech detected. Try again.";
-   else if(event.error==="network")msg="This browser's speech recognition needs a network connection.";
-   document.getElementById("voiceStatus").textContent=msg;
-  };
-  recognition.onend=()=>{
-   isListening=false;
-   document.getElementById("micButton").textContent="🎙️";
-  };
-  recognition.start();
- }catch(e){
-  isListening=false;
-  document.getElementById("micButton").textContent="🎙️";
-  document.getElementById("voiceStatus").textContent="Could not start microphone. Try again.";
- }
+
+  document.getElementById("activeGameScore").textContent="0";
+  document.getElementById("activeGameLevel").textContent="1";
+  document.getElementById("gameMessage").textContent="Game started!";
+
+  const area=document.getElementById("gameCanvasArea");
+  area.innerHTML='<canvas id="arcadeCanvas" width="600" height="300"></canvas>';
+
+  gameCanvas=document.getElementById("arcadeCanvas");
+  gameContext=gameCanvas.getContext("2d");
+
+  gameCanvas.addEventListener("pointerdown",handleGamePointer);
+
+  window.addEventListener("keydown",gameKeyDown);
+  window.addEventListener("keyup",gameKeyUp);
+
+  activeGameTimer=setInterval(()=>{
+    if (!gameState.running) return;
+
+    activeGameSeconds--;
+    document.getElementById("activeGameTime").textContent=activeGameSeconds;
+
+    if (activeGameSeconds<=0) endGame();
+  },1000);
+
+  if (activeGameIndex%8===6) {
+    prepareMemoryGame();
+  }
+
+  drawGame();
 }
 
-/* SPOKEN ANSWERS */
-function speakAnswer(text){
- if(!("speechSynthesis" in window)){
-  document.getElementById("voiceStatus").textContent="Spoken responses are not supported in this browser.";
-  return;
- }
- window.speechSynthesis.cancel();
- const clean=String(text).replace(/[*_#`]/g,"").replace(/[∑√π]/g,"").replace(/\n/g,". ");
- const utterance=new SpeechSynthesisUtterance(clean);
- utterance.lang="en-IN";
- utterance.rate=.95;
- utterance.pitch=1;
- utterance.onstart=()=>document.getElementById("voiceStatus").textContent="Speaking answer...";
- utterance.onend=()=>document.getElementById("voiceStatus").textContent="Voice ready";
- utterance.onerror=()=>document.getElementById("voiceStatus").textContent="Could not play spoken response.";
- window.speechSynthesis.speak(utterance);
-}
-function stopSpeaking(updateStatus=true){
- if("speechSynthesis" in window)window.speechSynthesis.cancel();
- if(updateStatus)document.getElementById("voiceStatus").textContent="Speech stopped";
+function gameKeyDown(event) {
+  gameState.keys[event.key]=true;
 }
 
-/* 40-GAME ARCADE */
-const gameTypes=["Quick Maths","Number Sequences","Compare Numbers","Square Challenge","Percentage Sprint","Fraction Challenge","Multiplication","Mixed Operations"];
-let arcadeGames=[],activeGame=null,arcadeAnswer=null,arcadeDone=false;
-function buildArcade(){
- arcadeGames=[];
- gameTypes.forEach((name,type)=>{for(let level=1;level<=5;level++)arcadeGames.push({name,type,level})});
- const el=document.getElementById("arcadeList");el.innerHTML="";
- arcadeGames.forEach((g,i)=>{
-  const b=document.createElement("button");b.className="select-card paper-card";
-  b.innerHTML=`<div><strong>${g.name}</strong><br><small>Challenge ${g.level}</small></div><span class="level">${i+1}/40</span>`;
-  b.onclick=()=>startArcade(i);el.appendChild(b);
- });
+function gameKeyUp(event) {
+  gameState.keys[event.key]=false;
 }
-function startArcade(i){
- activeGame=arcadeGames[i];arcadeDone=false;
- const type=activeGame.type,level=activeGame.level;
- let a=rand(2,8+level*3),b=rand(2,9+level*2),q="",ans=0;
- switch(type){
- case 0:q=`${a} × ${b}`;ans=a*b;break;
- case 1:q=`${a}, ${a+b}, ${a+2*b}, ?`;ans=a+3*b;break;
- case 2:q=`Which is greater: ${a*b} or ${a+b}?`;ans=Math.max(a*b,a+b);break;
- case 3:q=`${a}² = ?`;ans=a*a;break;
- case 4:q=`${a*10}% of ${b*10} = ?`;ans=a*b;break;
- case 5:q=`${a}/${b} + ${b}/${a} (decimal)`;ans=round(a/b+b/a);break;
- case 6:q=`${a+level} × ${b+level}`;ans=(a+level)*(b+level);break;
- default:q=`(${a} + ${b}) × ${level}`;ans=(a+b)*level;
- }
- arcadeAnswer=ans;
- document.getElementById("arcadeTitle").textContent=activeGame.name;
- document.getElementById("arcadeLevel").textContent=`CHALLENGE ${i+1} · LEVEL ${level}`;
- document.getElementById("arcadeQuestion").textContent=q;
- document.getElementById("arcadeAnswer").value="";
- document.getElementById("arcadeFeedback").textContent="";
- document.getElementById("arcadeNext").classList.add("hidden");
- showPage("arcadePlay");
-}
-function checkArcade(){
- if(arcadeDone)return;
- const input=document.getElementById("arcadeAnswer");
- const value=Number(input.value),feedback=document.getElementById("arcadeFeedback");
- if(input.value.trim()===""){feedback.textContent="Enter an answer first.";return}
- arcadeDone=true;
- feedback.textContent=Math.abs(value-arcadeAnswer)<.011?"Correct! Excellent work. 🎉":`Not quite. The correct answer is ${arcadeAnswer}. Keep practising!`;
- document.getElementById("arcadeNext").classList.remove("hidden");
-}
-function nextArcade(){const i=arcadeGames.indexOf(activeGame);if(i<39)startArcade(i+1);else showPage("arcade")}
 
-/* STARTUP */
-renderClasses();
-buildArcade();
-updateHomeProgress();
+function handleGamePointer(event) {
+  if (!gameState.running || !gameCanvas) return;
+
+  const rect=gameCanvas.getBoundingClientRect();
+  const x=(event.clientX-rect.left)*600/rect.width;
+  const y=(event.clientY-rect.top)*300/rect.height;
+
+  const mode=activeGameIndex%8;
+
+  if (mode===0 || mode===1 || mode===2 || mode===4 || mode===6) {
+    const target=gameState.target;
+    const distance=Math.hypot(x-target.x,y-target.y);
+
+    if (distance<target.r+25) {
+      addGameScore(10);
+      target.x=randomInt(30,570);
+      target.y=randomInt(30,270);
+    } else if (mode===4) {
+      moveMaze(x,y);
+    }
+  }
+
+  if (mode===3) {
+    gameState.paddleX=x;
+  }
+
+  if (mode===5) {
+    gameState.player.x=x;
+    gameState.player.y=y;
+    addGameScore(1);
+  }
+
+  if (mode===7) {
+    gameState.player.x=x;
+    gameState.player.y=y;
+    addGameScore(1);
+  }
+}
+
+function addGameScore(amount) {
+  activeGameScore+=amount;
+  document.getElementById("activeGameScore").textContent=activeGameScore;
+
+  if (activeGameScore>0 && activeGameScore%50===0) {
+    activeGameLevel++;
+    document.getElementById("activeGameLevel").textContent=activeGameLevel;
+  }
+}
+
+function drawGame() {
+  if (!gameState.running || !gameContext) return;
+
+  const ctx=gameContext;
+  const mode=activeGameIndex%8;
+
+  ctx.clearRect(0,0,600,300);
+  ctx.fillStyle="#0b1530";
+  ctx.fillRect(0,0,600,300);
+
+  ctx.fillStyle="rgba(149,101,255,.12)";
+  for (let i=0;i<20;i++) {
+    ctx.beginPath();
+    ctx.arc((i*73)%600,(i*41)%300,2,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  if (mode===0) drawTargetGame(ctx);
+  if (mode===1) drawDodgeGame(ctx);
+  if (mode===2) drawCollectGame(ctx);
+  if (mode===3) drawPaddleGame(ctx);
+  if (mode===4) drawMazeGame(ctx);
+  if (mode===5) drawPlatformGame(ctx);
+  if (mode===6) drawMemoryGame(ctx);
+  if (mode===7) drawSnakeGame(ctx);
+
+  gameAnimation=requestAnimationFrame(drawGame);
+}
+
+function drawTargetGame(ctx) {
+  const t=gameState.target;
+  ctx.fillStyle="#42d9f5";
+  ctx.beginPath();
+  ctx.arc(t.x,t.y,t.r,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.strokeStyle="#ffffff";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="18px Arial";
+  ctx.fillText("Tap the glowing target!",20,28);
+}
+
+function drawDodgeGame(ctx) {
+  const p=gameState.player;
+
+  p.x+=((gameState.keys.ArrowRight?4:0)-(gameState.keys.ArrowLeft?4:0));
+  p.x=Math.max(10,Math.min(560,p.x));
+
+  if (Math.random()<.025) {
+    gameState.objects.push({x:randomInt(20,580),y:-15,r:10});
+  }
+
+  gameState.objects.forEach(o=>o.y+=3);
+
+  gameState.objects=gameState.objects.filter(o=>{
+    if (Math.hypot(o.x-p.x,o.y-p.y)<o.r+15) {
+      endGame();
+      return false;
+    }
+    return o.y<320;
+  });
+
+  ctx.fillStyle="#42d9f5";
+  ctx.fillRect(p.x,p.y,30,30);
+
+  ctx.fillStyle="#fb7185";
+  gameState.objects.forEach(o=>{
+    ctx.beginPath();
+    ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle="white";
+  ctx.fillText("Move left and right. Avoid falling circles.",20,25);
+}
+
+function drawCollectGame(ctx) {
+  const p=gameState.player;
+  p.x+=((gameState.keys.ArrowRight?4:0)-(gameState.keys.ArrowLeft?4:0));
+  p.y+=((gameState.keys.ArrowDown?4:0)-(gameState.keys.ArrowUp?4:0));
+  p.x=Math.max(10,Math.min(560,p.x));
+  p.y=Math.max(10,Math.min(260,p.y));
+
+  const t=gameState.target;
+  ctx.fillStyle="#42d9f5";
+  ctx.fillRect(p.x,p.y,28,28);
+
+  ctx.fillStyle="#facc15";
+  ctx.beginPath();
+  ctx.arc(t.x,t.y,t.r,0,Math.PI*2);
+  ctx.fill();
+
+  if (Math.hypot(p.x-t.x,p.y-t.y)<28) {
+    addGameScore(10);
+    t.x=randomInt(25,570);
+    t.y=randomInt(25,270);
+  }
+
+  ctx.fillStyle="white";
+  ctx.fillText("Use arrow keys or tap stars to collect them.",20,25);
+}
+
+function drawPaddleGame(ctx) {
+  const b=gameState.ball;
+  const paddle=gameState.paddleX;
+
+  b.x+=b.dx;
+  b.y+=b.dy;
+
+  if (b.x<10 || b.x>590) b.dx*=-1;
+  if (b.y<10) b.dy*=-1;
+
+  if (b.y>260 && b.x>paddle-55 && b.x<paddle+55) {
+    b.dy=-Math.abs(b.dy);
+    addGameScore(2);
+  }
+
+  if (b.y>300) {
+    endGame();
+    return;
+  }
+
+  ctx.fillStyle="#42d9f5";
+  ctx.fillRect(paddle-55,275,110,10);
+
+  ctx.fillStyle="#facc15";
+  ctx.beginPath();
+  ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle="white";
+  ctx.fillText("Move the paddle to keep the ball bouncing.",20,25);
+}
+
+function drawMazeGame(ctx) {
+  const cell=30;
+  const maze=[
+    "11111111111111111111",
+    "10000000010000000001",
+    "10111101010111111001",
+    "10000101010000001001",
+    "11110101011111001001",
+    "10000100000001000001",
+    "10111111111001111101",
+    "10000000001000000001",
+    "11111111111111111111"
+  ];
+
+  maze.forEach((row,y)=>{
+    [...row].forEach((value,x)=>{
+      ctx.fillStyle=value==="1"?"#34446d":"#111d39";
+      ctx.fillRect(x*cell+1,y*cell+1,cell-2,cell-2);
+    });
+  });
+
+  const p=gameState.player;
+  ctx.fillStyle="#42d9f5";
+  ctx.fillRect(p.x,p.y,18,18);
+
+  ctx.fillStyle="#facc15";
+  ctx.fillRect(540,225,18,18);
+
+  ctx.fillStyle="white";
+  ctx.fillText("Find the exit. Tap the maze to move.",20,285);
+}
+
+function moveMaze(x,y) {
+  gameState.player.x=Math.max(30,Math.min(550,x));
+  gameState.player.y=Math.max(30,Math.min(250,y));
+
+  if (gameState.player.x>520 && gameState.player.y>210) {
+    addGameScore(100);
+    endGame();
+  }
+}
+
+function drawPlatformGame(ctx) {
+  const p=gameState.player;
+
+  p.x+=((gameState.keys.ArrowRight?4:0)-(gameState.keys.ArrowLeft?4:0));
+  p.x=Math.max(0,Math.min(570,p.x));
+
+  if (gameState.keys.ArrowUp && p.y>=230) {
+    p.vy=-9;
+  }
+
+  p.vy=(p.vy||0)+.35;
+  p.y+=p.vy;
+
+  if (p.y>230) {
+    p.y=230;
+    p.vy=0;
+  }
+
+  ctx.fillStyle="#42d9f5";
+  ctx.fillRect(p.x,p.y,25,35);
+
+  ctx.fillStyle="#34d399";
+  ctx.fillRect(0,270,600,30);
+
+  ctx.fillStyle="#facc15";
+  ctx.beginPath();
+  ctx.arc(500,240,12,0,Math.PI*2);
+  ctx.fill();
+
+  if (p.x>480 && p.y<250) {
+    addGameScore(50);
+    endGame();
+  }
+
+  ctx.fillStyle="white";
+  ctx.fillText("Arrow keys: move and jump. Reach the star.",20,25);
+}
+
+function prepareMemoryGame() {
+  gameState.memorySequence=Array.from({length:4},()=>randomInt(0,3));
+  gameState.memoryIndex=0;
+}
+
+function drawMemoryGame(ctx) {
+  const colors=["#9565ff","#478dff","#42d9f5","#34d399"];
+
+  colors.forEach((color,i)=>{
+    ctx.fillStyle=color;
+    ctx.globalAlpha=.8;
+    ctx.fillRect(90+(i%2)*220,55+Math.floor(i/2)*105,170,80);
+  });
+
+  ctx.globalAlpha=1;
+  ctx.fillStyle="white";
+  ctx.font="18px Arial";
+  ctx.fillText("Tap the coloured tiles. Each correct tap earns points.",20,25);
+}
+
+function drawSnakeGame(ctx) {
+  const p=gameState.player;
+
+  p.x+=((gameState.keys.ArrowRight?3:0)-(gameState.keys.ArrowLeft?3:0));
+  p.y+=((gameState.keys.ArrowDown?3:0)-(gameState.keys.ArrowUp?3:0));
+
+  p.x=Math.max(0,Math.min(570,p.x));
+  p.y=Math.max(0,Math.min(270,p.y));
+
+  ctx.fillStyle="#34d399";
+  ctx.fillRect(p.x,p.y,28,28);
+
+  ctx.fillStyle="#facc15";
+  ctx.beginPath();
+  ctx.arc(gameState.target.x,gameState.target.y,12,0,Math.PI*2);
+  ctx.fill();
+
+  if (Math.hypot(p.x-gameState.target.x,p.y-gameState.target.y)<25) {
+    addGameScore(10);
+    gameState.target.x=randomInt(20,570);
+    gameState.target.y=randomInt(20,270);
+  }
+
+  ctx.fillStyle="white";
+  ctx.fillText("Move around and collect the glowing dots.",20,25);
+}
+
+function drawMemoryGameResult() {
+  const area=document.getElementById("gameCanvasArea");
+  area.innerHTML="";
+
+  const colors=["🟣","🔵","🟢","🟡"];
+  const grid=document.createElement("div");
+
+  grid.style.display="grid";
+  grid.style.gridTemplateColumns="repeat(2,100px)";
+  grid.style.gap="12px";
+
+  let sequence=Array.from({length:4},()=>randomInt(0,3));
+  let index=0;
+
+  sequence.forEach((value,i)=>{
+    const button=document.createElement("button");
+    button.textContent=colors[i];
+    button.style.fontSize="32px";
+    button.style.padding="20px";
+    button.style.borderRadius="15px";
+    button.style.background="rgba(149,101,255,.2)";
+    button.style.border="1px solid rgba(255,255,255,.2)";
+    button.style.color="white";
+
+    button.onclick=()=>{
+      if (i===sequence[index]) {
+        addGameScore(5);
+        index++;
+        if (index===sequence.length) {
+          document.getElementById("gameMessage").textContent="Memory challenge completed!";
+          endGame();
+        }
+      } else {
+        document.getElementById("gameMessage").textContent="Try again!";
+        index=0;
+      }
+    };
+
+    grid.appendChild(button);
+  });
+
+  area.appendChild(grid);
+}
+
+function endGame() {
+  if (!gameState.running) return;
+
+  gameState.running=false;
+  clearInterval(activeGameTimer);
+  cancelAnimationFrame(gameAnimation);
+
+  arcadeTotalScore+=activeGameScore;
+
+  document.getElementById("arcadeScore").textContent=arcadeTotalScore;
+  document.getElementById("gameMessage").textContent=
+    "Game over! Your score: "+activeGameScore;
+
+  document.getElementById("gameStartButton").textContent="Play Again";
+}
+
+function restartGame() {
+  beginGame();
+}
+
+function exitGame() {
+  clearInterval(activeGameTimer);
+  cancelAnimationFrame(gameAnimation);
+
+  if (gameState) gameState.running=false;
+
+  window.removeEventListener("keydown",gameKeyDown);
+  window.removeEventListener("keyup",gameKeyUp);
+
+  const panel=document.getElementById("gamePlayPanel");
+  if (panel) panel.style.display="none";
+}
+
+
+/* ==========================================
+   CONNECT ALL NAVIGATION AND FEATURE BUTTONS
+========================================== */
+
+document.addEventListener("DOMContentLoaded",()=>{
+  updateCalculator();
+  renderCalculatorHistory();
+
+  const home=document.getElementById("home");
+  if (home) home.classList.add("active");
+
+  const navButtons=document.querySelectorAll(".nav button");
+
+  navButtons.forEach(button=>{
+    button.addEventListener("click",()=>{
+      const match=button.getAttribute("onclick")?.match(/showPage\('([^']+)'/);
+      if (match) showPage(match[1],button);
+    });
+  });
+
+  document.querySelectorAll("[onclick*=\"showPage('learn'\"]").forEach(button=>{
+    button.addEventListener("click",()=>showPage("learn"));
+  });
+
+  document.querySelectorAll("[onclick*=\"showPage('doubt'\"]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      showPage("doubt");
+      if (!novaEngine && !novaLoading) loadNovaModel();
+    });
+  });
+
+  document.querySelectorAll("[onclick*=\"showPage('calculator'\"]").forEach(button=>{
+    button.addEventListener("click",()=>showPage("calculator"));
+  });
+
+  document.querySelectorAll("[onclick*=\"showPage('arcade'\"]").forEach(button=>{
+    button.addEventListener("click",()=>showPage("arcade"));
+  });
+
+  const savedResults=localStorage.getItem("mathExpeditionsResults");
+  if (savedResults) {
+    console.log("Saved practice paper results are available.");
+  }
+});
 </script>
+<!-- =============== END PART 3 =============== -->
+
 </body>
 </html>
